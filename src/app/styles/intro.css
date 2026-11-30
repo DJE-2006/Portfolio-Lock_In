@@ -1,0 +1,371 @@
+/* ── LOADING INTRO (tactical style) ──
+ * Always dark, whatever the site theme. html.intro-playing pauses the page's own entrance
+ * animations and locks scroll until the screen splits open.
+ */
+html.intro-skip .intro {
+  display: none;
+}
+
+html.intro-playing {
+  overflow: hidden;
+}
+
+html.intro-playing nav,
+html.intro-playing #hero,
+html.intro-playing #hero * {
+  animation-play-state: paused !important;
+}
+
+.intro {
+  --intro-red: #ff1f4b;
+  --intro-ink: #f6f2ff;
+  --intro-bg: #0b0014;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  color: var(--intro-ink);
+  font-family: var(--font-display);
+  overflow: hidden;
+  /* Failsafe: never trap the page if scripts fail to run */
+  animation: introFailsafe 0.01s 9s forwards;
+}
+
+@keyframes introFailsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Two background halves that split apart diagonally on exit */
+.intro-half {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 48px 48px,
+    radial-gradient(ellipse at 50% 45%, #2a0030 0%, var(--intro-bg) 65%);
+  transition: transform 0.85s 0.25s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.intro-half--top {
+  clip-path: polygon(0 0, 100% 0, 100% 42%, 0 58%);
+}
+
+.intro-half--bottom {
+  clip-path: polygon(0 58%, 100% 42%, 100% 100%, 0 100%);
+}
+
+.intro--exit .intro-half--top {
+  transform: translate(-4%, -105%);
+}
+
+.intro--exit .intro-half--bottom {
+  transform: translate(4%, 105%);
+}
+
+/* Bright seam that flashes along the split line */
+.intro-split {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--intro-red), #fff, var(--intro-red), transparent);
+  box-shadow: 0 0 24px var(--intro-red), 0 0 60px var(--intro-red);
+  transform: rotate(-6deg) scaleX(0);
+  opacity: 0;
+  z-index: 3;
+}
+
+.intro--exit .intro-split {
+  animation: introSeam 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes introSeam {
+  0% {
+    opacity: 1;
+    transform: rotate(-6deg) scaleX(0);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-6deg) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-6deg) scaleX(1);
+  }
+}
+
+/* Red slashes that sweep across on entry */
+.intro-slashes span {
+  position: absolute;
+  height: 3px;
+  width: 70vw;
+  background: linear-gradient(90deg, transparent, var(--intro-red));
+  transform: rotate(-18deg) translateX(-120vw);
+  animation: introSlash 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0.9;
+}
+
+.intro-slashes span:nth-child(1) { top: 22%; left: -10%; animation-delay: 0.05s; }
+.intro-slashes span:nth-child(2) { top: 70%; left: 20%; height: 6px; animation-delay: 0.15s; }
+.intro-slashes span:nth-child(3) { top: 40%; left: 40%; height: 1px; animation-delay: 0.3s; }
+
+@keyframes introSlash {
+  to {
+    transform: rotate(-18deg) translateX(120vw);
+    opacity: 0;
+  }
+}
+
+/* HUD frame */
+.intro-hud {
+  position: absolute;
+  inset: 24px;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.25s;
+}
+
+.intro-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--intro-red);
+  animation: introCorner 0.6s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-corner.tl { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.intro-corner.tr { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.intro-corner.bl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.intro-corner.br { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+
+@keyframes introCorner {
+  from {
+    opacity: 0;
+    scale: 1.8;
+  }
+}
+
+.intro-hud-text {
+  position: absolute;
+  bottom: 6px;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: rgba(246, 242, 255, 0.45);
+}
+
+.intro-hud-text.left { left: 40px; }
+.intro-hud-text.right { right: 40px; }
+
+/* Centre content */
+.intro-content {
+  position: relative;
+  z-index: 2;
+  width: min(440px, calc(100vw - 48px));
+  text-align: center;
+  transition: opacity 0.25s, transform 0.25s, filter 0.25s;
+}
+
+.intro--exit .intro-content,
+.intro--exit .intro-hud,
+.intro--exit .intro-skipbtn {
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(4px);
+}
+
+.intro-mark {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1.5rem;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 14px rgba(255, 31, 75, 0.55));
+  animation: introMarkPulse 1.6s 1.2s ease-in-out infinite;
+}
+
+.intro-mark polygon,
+.intro-mark polyline {
+  fill: none;
+  stroke: var(--intro-red);
+  stroke-width: 4;
+  stroke-linejoin: miter;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: introDraw 1s 0.25s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.intro-mark .intro-mark-chevron {
+  stroke: var(--intro-ink);
+  animation-delay: 0.7s;
+}
+
+.intro-mark .intro-mark-chevron.two {
+  stroke: var(--intro-red);
+  animation-delay: 0.85s;
+}
+
+@keyframes introDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes introMarkPulse {
+  50% {
+    filter: drop-shadow(0 0 26px rgba(255, 31, 75, 0.9));
+    scale: 1.04;
+  }
+}
+
+/* Name with RGB-split glitch */
+.intro-name {
+  position: relative;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  letter-spacing: 0.12em;
+  line-height: 1;
+  animation: introRise 0.6s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-name::before,
+.intro-name::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.intro-name::before {
+  color: var(--intro-red);
+  animation: introGlitchA 2.4s 0.6s steps(1) infinite;
+}
+
+.intro-name::after {
+  color: #3d7bff;
+  animation: introGlitchB 2.4s 0.6s steps(1) infinite;
+}
+
+@keyframes introGlitchA {
+  0%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+  8% { clip-path: inset(10% 0 60% 0); transform: translate(-4px, 0); }
+  12% { clip-path: inset(55% 0 20% 0); transform: translate(3px, 0); }
+  16% { clip-path: inset(0 0 100% 0); transform: none; }
+  52% { clip-path: inset(70% 0 5% 0); transform: translate(-3px, 0); }
+  56% { clip-path: inset(0 0 100% 0); transform: none; }
+}
+
+@keyframes introGlitchB {
+  0%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+  9% { clip-path: inset(40% 0 35% 0); transform: translate(4px, 0); }
+  14% { clip-path: inset(0 0 100% 0); transform: none; }
+  54% { clip-path: inset(15% 0 70% 0); transform: translate(3px, 0); }
+  58% { clip-path: inset(0 0 100% 0); transform: none; }
+}
+
+.intro-role {
+  margin-top: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 255, 0.6);
+  animation: introRise 0.6s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes introRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Segmented progress bar */
+.intro-bar {
+  position: relative;
+  height: 10px;
+  margin-top: 2rem;
+  background: rgba(255, 255, 255, 0.08);
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  animation: introRise 0.6s 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-bar-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: linear-gradient(90deg, #b0002a, var(--intro-red), #ff7a92);
+  box-shadow: 0 0 16px var(--intro-red);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 14px, transparent 14px 17px);
+  mask: repeating-linear-gradient(90deg, #000 0 14px, transparent 14px 17px);
+}
+
+.intro-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 255, 0.7);
+  animation: introRise 0.6s 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-pct {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--intro-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.intro-blink {
+  color: var(--intro-red);
+  animation: pulse 0.8s steps(1) infinite;
+}
+
+/* Skip button */
+.intro-skipbtn {
+  position: absolute;
+  right: 48px;
+  top: 40px;
+  z-index: 4;
+  background: transparent;
+  border: 1px solid rgba(246, 242, 255, 0.25);
+  color: rgba(246, 242, 255, 0.75);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  transition: color 0.2s, background 0.2s, opacity 0.25s;
+}
+
+.intro-skipbtn:hover,
+.intro-skipbtn:focus-visible {
+  color: #fff;
+  background: var(--intro-red);
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .intro-hud {
+    inset: 14px;
+  }
+
+  .intro-hud-text {
+    display: none;
+  }
+
+  .intro-skipbtn {
+    right: 28px;
+    top: 28px;
+  }
+}

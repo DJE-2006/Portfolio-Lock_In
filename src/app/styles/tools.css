@@ -1,0 +1,59 @@
+/* ── TOOLBOX (under Skills) ── */
+.tools-head {
+  text-align: center;
+  margin: 4rem 0 2rem;
+}
+
+.tools-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.tool-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--tool-accent, var(--purple2));
+  border-radius: 20px;
+  padding: 1.5rem;
+  transition: border-color 0.3s;
+}
+
+.tool-group.purple { --tool-accent: var(--purple2); }
+.tool-group.cyan { --tool-accent: var(--cyan); }
+.tool-group.pink { --tool-accent: var(--cyan2); }
+.tool-group.red { --tool-accent: var(--red); }
+
+.tool-group:hover {
+  border-color: var(--tool-accent);
+}
+
+.tool-group-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.tool-group-head .skill-icon {
+  margin-bottom: 0;
+}
+
+.tool-group-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.tool-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
