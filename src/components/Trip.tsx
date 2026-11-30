@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { stagger } from "@/lib/data";
+import { scrollToTarget } from "@/lib/smoothScroll";
 import { tripInfo, tripQuote, tripStops, tripTakeaways } from "@/lib/trip";
 
 /** Scroll-driven story of a one-day educational trip: sticky progress rail + one tall card per stop. */
@@ -72,8 +73,11 @@ export default function Trip() {
     };
   }, []);
 
-  const goTo = (i: number) =>
-    stopRefs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
+  // Centre the chosen stop in the viewport.
+  const goTo = (i: number) => {
+    const el = stopRefs.current[i];
+    if (el) scrollToTarget(el, -(window.innerHeight - el.offsetHeight) / 2);
+  };
 
   const current = tripStops[active];
 

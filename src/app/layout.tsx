@@ -11,6 +11,7 @@ import "./styles/theme.css";
 import "./styles/motion.css";
 import "./styles/intro.css";
 import "./styles/responsive.css";
+import "./styles/projects3d.css";
 
 /**
  * Runs before first paint.

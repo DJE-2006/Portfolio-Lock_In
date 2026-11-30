@@ -7,6 +7,7 @@ import Nav from "@/components/Nav";
 import Projects from "@/components/Projects";
 import RevealObserver from "@/components/RevealObserver";
 import ScrollProgress from "@/components/ScrollProgress";
+import SmoothScroll from "@/components/SmoothScroll";
 import Services from "@/components/Services";
 import Skills from "@/components/Skills";
 import Testimonials from "@/components/Testimonials";
@@ -20,6 +21,7 @@ export default function Home() {
   return (
     <>
       <Intro />
+      <SmoothScroll />
       <ScrollProgress />
       <Nav />
       <Hero />

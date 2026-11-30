@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { scrollToTarget } from "@/lib/smoothScroll";
 
 interface ScrollButtonProps {
   targetId: string;
@@ -14,7 +15,7 @@ export default function ScrollButton({ targetId, className, children }: ScrollBu
     <button
       type="button"
       className={className}
-      onClick={() => document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" })}
+      onClick={() => scrollToTarget(`#${targetId}`)}
     >
       {children}
     </button>

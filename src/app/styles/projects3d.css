@@ -1,0 +1,158 @@
+/* ── LENIS (smooth scrolling) — required base styles ── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ── PROJECTS: 3D carousel (desktop / large tablets) ── */
+#projects.projects-3d {
+  max-width: 1240px;
+  padding-bottom: 0;
+}
+
+.projects-3d .filter-bar {
+  margin-bottom: 0;
+}
+
+.p3d-stage {
+  position: relative;
+  height: 100vh;
+  min-height: 560px;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: center;
+  gap: 2.5rem;
+  padding-top: 72px; /* clear the fixed nav while pinned */
+}
+
+.p3d-canvas {
+  position: relative;
+  height: min(76vh, 660px);
+  min-height: 420px;
+}
+
+/* soft glow pool under the ring */
+.p3d-canvas::before {
+  content: '';
+  position: absolute;
+  inset: 18% 8% 4%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--glow-cyan), transparent 65%);
+  filter: blur(30px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.p3d-gl {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.p3d-panel {
+  position: relative;
+  padding: 2rem;
+  border-radius: 24px;
+  background: linear-gradient(160deg, var(--panel-from), var(--panel-to));
+  border: 1px solid rgba(255, 0, 102, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.p3d-count {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  letter-spacing: 0.06em;
+}
+
+.p3d-count span {
+  font-size: 2.6rem;
+  color: var(--brand-pink);
+  line-height: 1;
+}
+
+.p3d-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+
+.p3d-desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+.p3d-panel .project-actions {
+  max-width: 340px;
+}
+
+.p3d-dots {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.p3d-dot {
+  width: 28px;
+  height: 6px;
+  border-radius: 6px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: var(--track);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
+}
+
+.p3d-dot:hover {
+  background: var(--border2);
+}
+
+.p3d-dot.active {
+  width: 52px;
+  background: linear-gradient(90deg, var(--royal), var(--brand-pink));
+  box-shadow: 0 0 12px var(--glow-cyan);
+}
+
+.p3d-dot:focus-visible {
+  outline: 2px solid var(--cyan2);
+  outline-offset: 3px;
+}
+
+.p3d-hint {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+@media (max-width: 1100px) {
+  .p3d-stage {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .p3d-panel {
+    padding: 1.5rem;
+  }
+}

@@ -55,6 +55,7 @@ export default function MobileMenu() {
         ref={panelRef}
         className={`mobile-menu${open ? " open" : ""}`}
         hidden={!open}
+        data-lenis-prevent
       >
         <ul>
           {navLinks.map((link, i) => (
