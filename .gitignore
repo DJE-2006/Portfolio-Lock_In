@@ -10,5 +10,6 @@ npm-debug.log*
 
 # Local tooling (not part of the site)
 .claude/
+.claude-flow/
 graphify-out/
 shots/

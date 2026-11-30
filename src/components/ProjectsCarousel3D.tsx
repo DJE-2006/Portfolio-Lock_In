@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scrollToTarget } from "@/lib/smoothScroll";
 import type { Accent, Project, ProjectCategory } from "@/lib/types";
+import ProjectLinks from "./ProjectLinks";
 
 /** Card colours per accent: [glow, base]. */
 const ACCENT: Record<Accent, [string, string]> = {
@@ -14,7 +15,7 @@ const ACCENT: Record<Accent, [string, string]> = {
   pink: ["#ff1aa8", "#33004a"],
   red: ["#ff3355", "#3d0014"],
 };
-const CATEGORY: Record<ProjectCategory, string> = { web: "WEB DEV", ai: "AI · AUTOMATION", design: "DESIGN" };
+const CATEGORY: Record<ProjectCategory, string> = { web: "WEB APP", mobile: "MOBILE APP", mini: "MINI PROJECT" };
 
 const CARD_W = 2.2;
 const CARD_H = 2.9;
@@ -357,10 +358,6 @@ export default function ProjectsCarousel3D({ projects }: Props) {
   const project = projects[active];
   if (!project) return null;
 
-  const openLink = (url?: string) => {
-    if (url) window.open(url, "_blank", "noopener,noreferrer");
-  };
-
   return (
     // Outer wrapper is owned by React: ScrollTrigger's pin inserts a "pin-spacer" div around
     // .p3d-stage, so React must never need to remove .p3d-stage from its original parent.
@@ -385,13 +382,8 @@ export default function ProjectsCarousel3D({ projects }: Props) {
         <p className="p3d-desc" data-anim>
           {project.desc}
         </p>
-        <div className="project-actions" data-anim>
-          <button type="button" className="proj-btn fill" onClick={() => openLink(project.liveUrl)}>
-            Live Preview ↗
-          </button>
-          <button type="button" className="proj-btn outline" onClick={() => openLink(project.githubUrl)}>
-            GitHub
-          </button>
+        <div data-anim>
+          <ProjectLinks project={project} />
         </div>
 
         <div className="p3d-dots" role="group" aria-label="Choose a project">

@@ -1,6 +1,6 @@
 export type Accent = "purple" | "cyan" | "pink" | "red";
 
-export type ProjectCategory = "web" | "ai" | "design";
+export type ProjectCategory = "web" | "mobile" | "mini";
 export type ProjectFilter = "all" | ProjectCategory;
 
 export interface NavLink {

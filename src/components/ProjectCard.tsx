@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type MouseEvent } from "react";
 import type { Project } from "@/lib/types";
+import ProjectLinks from "./ProjectLinks";
 
 interface ProjectCardProps {
   project: Project;
@@ -54,10 +55,6 @@ export default function ProjectCard({ project, show, staggerClass }: ProjectCard
     e.currentTarget.style.transform = "";
   };
 
-  const openLink = (url?: string) => {
-    if (url) window.open(url, "_blank", "noopener,noreferrer");
-  };
-
   return (
     <div
       ref={ref}
@@ -79,14 +76,7 @@ export default function ProjectCard({ project, show, staggerClass }: ProjectCard
         </div>
         <div className="project-name">{project.name}</div>
         <div className="project-desc">{project.desc}</div>
-        <div className="project-actions">
-          <button type="button" className="proj-btn fill" onClick={() => openLink(project.liveUrl)}>
-            Live Preview ↗
-          </button>
-          <button type="button" className="proj-btn outline" onClick={() => openLink(project.githubUrl)}>
-            GitHub
-          </button>
-        </div>
+        <ProjectLinks project={project} />
       </div>
     </div>
   );

@@ -1,3 +1,13 @@
+import { profile } from "@/lib/data";
+
+/** Fill in a profile URL to show its icon; icons without a link stay hidden. */
+const links: Record<string, string | undefined> = {
+  GitHub: profile.github,
+  LinkedIn: undefined,
+  "Twitter/X": undefined,
+  Email: profile.email ? `mailto:${profile.email}` : undefined,
+};
+
 const icons: { title: string; path: string }[] = [
   {
     title: "GitHub",
@@ -20,13 +30,26 @@ const icons: { title: string; path: string }[] = [
 export default function SocialIcons() {
   return (
     <div className="hero-socials">
-      {icons.map((icon) => (
-        <div key={icon.title} className="social-icon" title={icon.title}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d={icon.path} />
-          </svg>
-        </div>
-      ))}
+      {icons
+        .filter((icon) => links[icon.title])
+        .map((icon) => {
+          const href = links[icon.title]!;
+          const external = !href.startsWith("mailto:");
+          return (
+            <a
+              key={icon.title}
+              className="social-icon"
+              href={href}
+              title={icon.title}
+              aria-label={icon.title}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={icon.path} />
+              </svg>
+            </a>
+          );
+        })}
     </div>
   );
 }
