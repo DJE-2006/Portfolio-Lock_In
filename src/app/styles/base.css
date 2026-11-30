@@ -34,8 +34,8 @@
   --panel-to: var(--deep);
   --nav-bg: rgba(8, 0, 31, 0.8);
   --track: rgba(255, 255, 255, 0.08);
-  --font-display: var(--font-syne), 'Syne', sans-serif;
-  --font-body: var(--font-dm-sans), 'DM Sans', sans-serif;
+  --font-display: var(--font-display-face), 'Space Grotesk', system-ui, sans-serif;
+  --font-body: var(--font-body-face), 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 html {
