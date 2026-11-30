@@ -31,6 +31,8 @@ export const tripStops: TripStop[] = [
     accent: "purple",
     desc: "We assembled at the HCDC campus, met our tour guides, and boarded the bus — 47 BSIT students and one faculty adviser heading out for a full day of company visits.",
     highlights: ["Meet the tour guides", "Bus assignments", "Depart 8:00 AM"],
+    image: "/images/trip/SCHOOL.jpg",
+    imageAlt: "Holy Cross of Davao College campus building",
   },
   {
     time: "9:00 AM",
