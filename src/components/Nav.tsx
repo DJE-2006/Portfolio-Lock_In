@@ -1,5 +1,6 @@
 import { navLinks, profile } from "@/lib/data";
 import ScrollButton from "./ScrollButton";
+import MobileMenu from "./MobileMenu";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Nav() {
@@ -18,6 +19,7 @@ export default function Nav() {
         <ScrollButton targetId="contact" className="nav-cta">
           Hire Me
         </ScrollButton>
+        <MobileMenu />
       </div>
     </nav>
   );

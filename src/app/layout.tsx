@@ -10,6 +10,7 @@ import "./styles/utilities.css";
 import "./styles/theme.css";
 import "./styles/motion.css";
 import "./styles/intro.css";
+import "./styles/responsive.css";
 
 /**
  * Runs before first paint.
