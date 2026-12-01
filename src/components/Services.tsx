@@ -1,21 +1,19 @@
-import { services, stagger } from "@/lib/data";
+import { pad2, services } from "@/lib/data";
+import SectionHead from "./SectionHead";
 
 export default function Services() {
   return (
     <section id="services">
-      <div className="section-head reveal">
-        <div className="section-label">What I Offer</div>
-        <h2 className="section-title">Services</h2>
-      </div>
-      <div className="services-grid">
+      <SectionHead index="06" label="Services" title="Things I can help with" />
+      <ol className="services">
         {services.map((svc, i) => (
-          <div key={svc.title} className={`svc-card reveal ${stagger(i)}`}>
-            <span className="svc-emoji">{svc.emoji}</span>
-            <div className="svc-title">{svc.title}</div>
-            <div className="svc-desc">{svc.desc}</div>
-          </div>
+          <li key={svc.title} className="svc reveal">
+            <span className="svc-num">{pad2(i + 1)}</span>
+            <h3 className="svc-title">{svc.title}</h3>
+            <p className="svc-desc">{svc.desc}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

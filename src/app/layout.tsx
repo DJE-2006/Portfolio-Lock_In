@@ -1,40 +1,46 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Mono, Schibsted_Grotesk, Young_Serif } from "next/font/google";
 import type { ReactNode } from "react";
 import "./styles/base.css";
 import "./styles/sections.css";
 import "./styles/sections2.css";
 import "./styles/trip.css";
-import "./styles/tools.css";
-import "./styles/utilities.css";
-import "./styles/theme.css";
-import "./styles/motion.css";
-import "./styles/intro.css";
-import "./styles/responsive.css";
 import "./styles/projects3d.css";
+import "./styles/motion.css";
+import "./styles/responsive.css";
 
 /**
  * Runs before first paint.
- * Theme: saved choice → OS preference → dark (prevents a flash of the wrong theme).
- * Intro: plays once per session; later page loads get html.intro-skip so it never shows.
+ * Theme: saved choice → OS preference → light (prevents a flash of the wrong theme).
  */
-const themeScript = `(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}}catch(e){t="dark"}r.dataset.theme=t;r.style.colorScheme=t;try{r.classList.add(sessionStorage.getItem("introSeen")?"intro-skip":"intro-playing")}catch(e){r.classList.add("intro-playing")}})();`;
+const themeScript = `(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}}catch(e){t="light"}r.dataset.theme=t;r.style.colorScheme=t;r.classList.add("js")})();`;
 
-/**
- * Minimal single-family type: Inter for headings and body.
- * Variable font, so every weight (100–900) is available from one file;
- * hierarchy comes from weight and size, not from a second typeface.
- */
-const sansFont = Inter({
+/** Display: Young Serif — a sturdy, slightly old-fashioned book face for names and headings. */
+const displayFont = Young_Serif({
+  weight: "400",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-sans-face",
+  variable: "--font-display-face",
   display: "swap",
 });
 
-const title = "Dhruv Jae Guboc — BSIT Student & Developer";
+/** Body: Schibsted Grotesk — a newspaper grotesk, plain but with character. */
+const bodyFont = Schibsted_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-body-face",
+  display: "swap",
+});
+
+/** Metadata: IBM Plex Mono — dates, indexes, labels. */
+const monoFont = IBM_Plex_Mono({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-mono-face",
+  display: "swap",
+});
+
+const title = "Dhruv Jae Guboc — BSIT student, Davao";
 const description =
-  "3rd-year BSIT student at Holy Cross of Davao College building modern web experiences, AI-powered tools, and automation workflows.";
+  "Third-year BSIT student at Holy Cross of Davao College. Web and mobile apps, mostly React, Node and TypeScript.";
 
 export const metadata: Metadata = {
   title,
@@ -54,13 +60,17 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#08001f",
+  themeColor: "#f2ede3",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // suppressHydrationWarning: themeScript sets data-theme before React hydrates.
-    <html lang="en" className={sansFont.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { stagger } from "@/lib/data";
+import { pad2 } from "@/lib/data";
 import { scrollToTarget } from "@/lib/smoothScroll";
 import { tripInfo, tripQuote, tripStops, tripTakeaways } from "@/lib/trip";
+import SectionHead from "./SectionHead";
 
 /** Scroll-driven story of a one-day educational trip: sticky progress rail + one tall card per stop. */
 export default function Trip() {
@@ -83,23 +84,28 @@ export default function Trip() {
 
   return (
     <section id="trip">
-      <div className="section-head reveal">
-        <div className="section-label">Educational Trip</div>
-        <h2 className="section-title">
-          {tripInfo.title.split(" ").slice(0, -1).join(" ")}{" "}
-          <span className="grad-text">{tripInfo.title.split(" ").slice(-1)}</span>
-        </h2>
-        <p className="section-desc centered">{tripInfo.summary}</p>
-        <div className="trip-meta">
-          <span className="trip-chip">📍 {tripInfo.destination}</span>
-          <span className="trip-chip">🗓️ {tripInfo.dates}</span>
-          <span className="trip-chip">🎓 {tripInfo.organizer}</span>
+      <SectionHead index="05" label="Field trip" title={tripInfo.title}>
+        <p>{tripInfo.summary}</p>
+      </SectionHead>
+
+      <dl className="trip-meta reveal">
+        <div>
+          <dt>Where</dt>
+          <dd>{tripInfo.destination}</dd>
         </div>
-      </div>
+        <div>
+          <dt>When</dt>
+          <dd>{tripInfo.dates}</dd>
+        </div>
+        <div>
+          <dt>With</dt>
+          <dd>{tripInfo.organizer}</dd>
+        </div>
+      </dl>
 
       <div className="trip-stats reveal">
         {tripInfo.stats.map((s) => (
-          <div key={s.label} className="trip-stat textured">
+          <div key={s.label} className="trip-stat">
             <div className="trip-stat-num">{s.value}</div>
             <div className="trip-stat-label">{s.label}</div>
           </div>
@@ -107,7 +113,7 @@ export default function Trip() {
       </div>
 
       <div className="trip-story" ref={storyRef}>
-        <aside className="trip-rail textured" aria-label="Trip progress">
+        <aside className="trip-rail" aria-label="Trip progress">
           <div className="trip-rail-now">
             <span className="trip-rail-count">
               {String(active + 1).padStart(2, "0")}
@@ -146,10 +152,10 @@ export default function Trip() {
               id={`trip-stop-${i + 1}`}
               data-index={i}
               data-reveal="managed"
-              className={`trip-stop ${stop.accent} reveal${seen[i] ? " visible" : ""}${i === active ? " active" : ""}`}
+              className={`trip-stop reveal${seen[i] ? " visible" : ""}${i === active ? " active" : ""}`}
             >
               <div className="trip-photo">
-                {stop.image ? (
+                {stop.image && (
                   <Image
                     src={stop.image}
                     alt={stop.imageAlt ?? stop.title}
@@ -157,24 +163,18 @@ export default function Trip() {
                     sizes="(max-width: 900px) 100vw, 640px"
                     unoptimized={stop.image.endsWith(".svg")}
                   />
-                ) : (
-                  <span className="trip-photo-icon" aria-hidden="true">
-                    {stop.icon}
-                  </span>
                 )}
                 <span className="trip-day-badge">{stop.time}</span>
               </div>
               <div className="trip-body">
-                <div className="trip-place">📍 {stop.place}</div>
+                <div className="trip-place">{stop.place}</div>
                 <h3 className="trip-title">{stop.title}</h3>
                 <p className="trip-desc">{stop.desc}</p>
-                <div className="trip-highlights">
+                <ul className="trip-highlights">
                   {stop.highlights.map((h) => (
-                    <span key={h} className={`tag ${stop.accent}`}>
-                      {h}
-                    </span>
+                    <li key={h}>{h}</li>
                   ))}
-                </div>
+                </ul>
               </div>
             </article>
           ))}
@@ -182,20 +182,19 @@ export default function Trip() {
       </div>
 
       <div className="trip-takeaways-head reveal">
-        <div className="section-label">What I Brought Home</div>
-        <h3 className="trip-subtitle">Key Takeaways</h3>
+        <h3 className="trip-subtitle">What I took home</h3>
       </div>
-      <div className="trip-takeaways">
+      <ol className="trip-takeaways">
         {tripTakeaways.map((t, i) => (
-          <div key={t.title} className={`trip-takeaway reveal ${stagger(i)}`}>
-            <span className="trip-takeaway-icon">{t.icon}</span>
+          <li key={t.title} className="trip-takeaway reveal">
+            <span className="trip-takeaway-num">{pad2(i + 1)}</span>
             <div className="trip-takeaway-title">{t.title}</div>
             <div className="trip-takeaway-desc">{t.desc}</div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
 
-      <blockquote className="trip-quote textured reveal">
+      <blockquote className="trip-quote reveal">
         <p>&ldquo;{tripQuote.text}&rdquo;</p>
         <cite>— {tripQuote.author}</cite>
       </blockquote>

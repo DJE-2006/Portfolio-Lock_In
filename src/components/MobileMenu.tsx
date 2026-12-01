@@ -66,9 +66,6 @@ export default function MobileMenu() {
             </li>
           ))}
         </ul>
-        <a className="btn-primary mobile-menu-cta" href="#contact" onClick={() => setOpen(false)}>
-          Hire Me
-        </a>
       </div>
     </>
   );

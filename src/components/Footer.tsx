@@ -4,15 +4,13 @@ export default function Footer() {
   return (
     <footer>
       <div className="footer-inner">
-        <div className="footer-logo">{profile.logo}</div>
+        <div className="footer-sign">{profile.name}</div>
         <div className="footer-copy">
-          © {new Date().getFullYear()} {profile.name} · Built with Next.js + Passion
+          © {new Date().getFullYear()} · Davao City · Set in Young Serif &amp; Schibsted Grotesk
         </div>
-        <div className="footer-links">
-          <a href="#hero">Top</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </div>
+        <a className="footer-top" href="#hero">
+          Back to top <span aria-hidden="true">↑</span>
+        </a>
       </div>
     </footer>
   );

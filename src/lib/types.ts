@@ -13,33 +13,29 @@ export interface Stat {
   label: string;
 }
 
+export interface Fact {
+  term: string;
+  detail: string;
+}
+
 export interface Skill {
   name: string;
+  /** The tools/languages actually used for this area. */
+  uses: string;
   desc: string;
-  icon: string;
-  accent: Accent;
-  pct: number;
 }
 
 export interface ToolGroup {
   title: string;
-  icon: string;
-  accent: Accent;
   tools: string[];
-}
-
-export interface ProjectTag {
-  label: string;
-  accent: Accent;
 }
 
 export interface Project {
   name: string;
   desc: string;
-  icon: string;
+  year?: string;
   category: ProjectCategory;
-  thumbGradient: string;
-  tags: ProjectTag[];
+  tags: string[];
   liveUrl?: string;
   githubUrl?: string;
 }
@@ -49,25 +45,23 @@ export interface TimelineItem {
   title: string;
   sub: string;
   desc: string;
-  accent: Exclude<Accent, "red">;
 }
 
 export interface Service {
-  emoji: string;
   title: string;
   desc: string;
 }
 
 export interface Testimonial {
   text: string;
-  initials: string;
   name: string;
   role: string;
 }
 
 export interface ContactLink {
-  icon: string;
+  label: string;
   text: string;
+  href?: string;
 }
 
 export interface TripInfo {
@@ -86,7 +80,6 @@ export interface TripStop {
   place: string;
   desc: string;
   highlights: string[];
-  icon: string;
   accent: Accent;
   /** Optional photo path under /public, e.g. "/images/trip/day1.jpg". Falls back to a textured placeholder. */
   image?: string;
@@ -94,7 +87,6 @@ export interface TripStop {
 }
 
 export interface TripTakeaway {
-  icon: string;
   title: string;
   desc: string;
 }

@@ -1,83 +1,26 @@
-"use client";
-
-import { useEffect, useRef, type MouseEvent } from "react";
+import { CATEGORY_LABEL, pad2 } from "@/lib/data";
 import type { Project } from "@/lib/types";
 import ProjectLinks from "./ProjectLinks";
 
 interface ProjectCardProps {
   project: Project;
-  show: boolean;
-  staggerClass: string;
+  index: number;
 }
 
-/** A project card with 3D hover tilt and fade in/out when the active filter changes. */
-export default function ProjectCard({ project, show, staggerClass }: ProjectCardProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isFirstRun = useRef(true);
-
-  useEffect(() => {
-    const card = ref.current;
-    if (!card) return;
-    if (isFirstRun.current) {
-      isFirstRun.current = false;
-      return;
-    }
-
-    if (show) {
-      card.style.display = "";
-      card.style.opacity = "0";
-      card.style.transform = "translateY(20px)";
-      const frame = requestAnimationFrame(() => {
-        card.style.transition = "opacity 0.4s, transform 0.4s";
-        card.style.opacity = "1";
-        card.style.transform = "none";
-      });
-      return () => cancelAnimationFrame(frame);
-    }
-
-    card.style.opacity = "0";
-    card.style.transform = "scale(0.95)";
-    const timer = setTimeout(() => {
-      card.style.display = "none";
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [show]);
-
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `perspective(600px) rotateY(${x * 8}deg) rotateX(${-y * 6}deg) translateY(-6px)`;
-  };
-
-  const handleMouseLeave = (e: MouseEvent<HTMLDivElement>) => {
-    e.currentTarget.style.transform = "";
-  };
-
+/** One row of the project index: number, name, stack, description, links. */
+export default function ProjectCard({ project, index }: ProjectCardProps) {
   return (
-    <div
-      ref={ref}
-      className={`project-card reveal ${staggerClass}`}
-      data-cat={project.category}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
-      <div className="project-thumb" style={{ background: project.thumbGradient }}>
-        <div className="project-thumb-inner">{project.icon}</div>
+    <li className="project-row" data-cat={project.category}>
+      <span className="project-num">{pad2(index + 1)}</span>
+      <div className="project-head">
+        <h3 className="project-name">{project.name}</h3>
+        <div className="project-kind">{CATEGORY_LABEL[project.category]}</div>
       </div>
       <div className="project-body">
-        <div className="project-tags">
-          {project.tags.map((tag) => (
-            <span key={tag.label} className={`tag ${tag.accent}`}>
-              {tag.label}
-            </span>
-          ))}
-        </div>
-        <div className="project-name">{project.name}</div>
-        <div className="project-desc">{project.desc}</div>
+        <p className="project-desc">{project.desc}</p>
+        <p className="project-tags">{project.tags.join(" · ")}</p>
         <ProjectLinks project={project} />
       </div>
-    </div>
+    </li>
   );
 }

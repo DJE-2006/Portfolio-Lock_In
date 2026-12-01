@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import { contactLinks } from "@/lib/data";
+import { contactLinks, profile, testimonials } from "@/lib/data";
 
 interface FormState {
   name: string;
@@ -14,66 +14,74 @@ const EMPTY_FORM: FormState = { name: "", email: "", subject: "", message: "" };
 
 export default function Contact() {
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
-  const [sent, setSent] = useState(false);
 
   const update =
     (field: keyof FormState) =>
     (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       setForm((prev) => ({ ...prev, [field]: e.target.value }));
 
+  // No backend: hand the message to the visitor's own email app, addressed to profile.email.
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // No backend yet: same behavior as the original static site.
-    setSent(true);
+    const subject = form.subject.trim() || `Message from ${form.name.trim() || "your portfolio"}`;
+    const body = `${form.message.trim()}\n\n${form.name.trim()}${form.email.trim() ? ` <${form.email.trim()}>` : ""}`;
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
     <section id="contact">
-      <div className="section-head reveal">
-        <div className="section-label">Get In Touch</div>
-        <h2 className="section-title">
-          Let&apos;s Build Something <span className="grad-text">Together</span>
-        </h2>
+      <div className="section-label reveal">
+        <span className="section-index">{testimonials.length > 0 ? "08" : "07"}</span>
+        Contact
       </div>
+      <h2 className="contact-title reveal">
+        Have an internship opening or a small project? <em>Write to me</em>
+      </h2>
+
       <div className="contact-grid">
-        <div className="contact-info reveal-left">
-          <h3>Open for projects &amp; opportunities</h3>
-          <p>
-            Whether you have a project in mind, need a developer on your team, or just want to say
-            hello — my inbox is always open. I typically respond within 24 hours.
-          </p>
-          <div className="contact-links">
-            {contactLinks.map((link) => (
-              <div key={link.text} className="contact-link">
-                <div className="contact-link-icon">{link.icon}</div>
-                {link.text}
-              </div>
-            ))}
-          </div>
-        </div>
-        <form className="contact-form reveal-right" onSubmit={handleSubmit}>
+        <dl className="contact-links reveal">
+          {contactLinks.map((link) => (
+            <div key={link.label} className="contact-link">
+              <dt>{link.label}</dt>
+              <dd>
+                {link.href ? (
+                  <a href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
+                    {link.text}
+                  </a>
+                ) : (
+                  link.text
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        {profile.email && (
+        <form className="contact-form reveal" onSubmit={handleSubmit}>
           <div className="form-row">
-            <div className="form-group">
-              <label className="form-label" htmlFor="contact-name">Name</label>
-              <input id="contact-name" className="form-input" type="text" placeholder="Your name" value={form.name} onChange={update("name")} />
-            </div>
-            <div className="form-group">
-              <label className="form-label" htmlFor="contact-email">Email</label>
-              <input id="contact-email" className="form-input" type="email" placeholder="your@email.com" value={form.email} onChange={update("email")} />
-            </div>
+            <label className="form-group">
+              <span className="form-label">Name</span>
+              <input className="form-input" type="text" autoComplete="name" value={form.name} onChange={update("name")} />
+            </label>
+            <label className="form-group">
+              <span className="form-label">Email</span>
+              <input className="form-input" type="email" autoComplete="email" value={form.email} onChange={update("email")} />
+            </label>
           </div>
-          <div className="form-group">
-            <label className="form-label" htmlFor="contact-subject">Subject</label>
-            <input id="contact-subject" className="form-input" type="text" placeholder="Project inquiry, collaboration..." value={form.subject} onChange={update("subject")} />
-          </div>
-          <div className="form-group">
-            <label className="form-label" htmlFor="contact-message">Message</label>
-            <textarea id="contact-message" className="form-input" placeholder="Tell me about your project or idea..." value={form.message} onChange={update("message")} />
-          </div>
-          <button type="submit" className={`btn-primary btn-submit${sent ? " sent" : ""}`} disabled={sent}>
-            {sent ? "Message Sent ✓" : "Send Message →"}
+          <label className="form-group">
+            <span className="form-label">Subject</span>
+            <input className="form-input" type="text" value={form.subject} onChange={update("subject")} />
+          </label>
+          <label className="form-group">
+            <span className="form-label">Message</span>
+            <textarea className="form-input" rows={5} required value={form.message} onChange={update("message")} />
+          </label>
+          <button type="submit" className="btn-submit">
+            Send message <span aria-hidden="true">→</span>
           </button>
+          <p className="form-note">Opens your email app with this message filled in</p>
         </form>
+        )}
       </div>
     </section>
   );

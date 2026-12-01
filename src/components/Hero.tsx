@@ -1,38 +1,51 @@
-import { profile, typewriterPhrases } from "@/lib/data";
-import ParticlesCanvas from "./ParticlesCanvas";
+import Image from "next/image";
+import { profile } from "@/lib/data";
 import ScrollButton from "./ScrollButton";
-import SocialIcons from "./SocialIcons";
-import Typewriter from "./Typewriter";
 
 export default function Hero() {
   return (
-    <div id="hero">
-      <ParticlesCanvas />
-      <div className="hero-content">
-        <div className="hero-badge">
-          <span></span>Available for opportunities
-        </div>
-        <h1 className="hero-name">
-          <span className="grad" id="hero-name-text">
-            {profile.name}
-          </span>
-        </h1>
-        <Typewriter phrases={typewriterPhrases} />
-        <p className="hero-desc">{profile.heroDesc}</p>
-        <div className="hero-btns">
-          <ScrollButton targetId="projects" className="btn-primary">
-            View Projects →
-          </ScrollButton>
-          <ScrollButton targetId="contact" className="btn-secondary">
-            Contact Me
-          </ScrollButton>
-        </div>
-        <SocialIcons />
+    <header id="hero">
+      <div className="hero-meta" aria-label="At a glance">
+        <span>{profile.location}</span>
+        <span>BSIT · Year 3</span>
+        <span className="hero-status">
+          <i aria-hidden="true" />
+          {profile.status}
+        </span>
       </div>
-      <div className="hero-scroll">
-        <div className="scroll-line"></div>
-        <span>scroll</span>
+
+      <h1 className="hero-name">
+        <span className="hero-name-line">{profile.firstName}</span>
+        <span className="hero-name-line indent">
+          {profile.lastName}
+          <span className="hero-stop">.</span>
+        </span>
+      </h1>
+
+      <div className="hero-foot">
+        <figure className="hero-figure">
+          <Image
+            src={profile.avatar}
+            alt={`Portrait of ${profile.name}`}
+            width={280}
+            height={340}
+            priority
+          />
+          <figcaption>Fig. 1 — The author, Davao, 2026</figcaption>
+        </figure>
+
+        <div className="hero-lede">
+          <p>{profile.heroDesc}</p>
+          <div className="hero-actions">
+            <ScrollButton targetId="projects" className="link-arrow">
+              See the work <span aria-hidden="true">↓</span>
+            </ScrollButton>
+            <ScrollButton targetId="contact" className="link-plain">
+              Get in touch
+            </ScrollButton>
+          </div>
+        </div>
       </div>
-    </div>
+    </header>
   );
 }

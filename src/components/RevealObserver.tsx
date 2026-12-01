@@ -19,7 +19,7 @@ export default function RevealObserver() {
 
     document
       .querySelectorAll(
-        ".reveal:not([data-reveal='managed']), .reveal-left, .reveal-right",
+        ".reveal:not([data-reveal='managed'])",
       )
       .forEach((el) => observer.observe(el));
 

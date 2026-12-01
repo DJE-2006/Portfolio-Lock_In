@@ -5,17 +5,9 @@ import * as THREE from "three";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scrollToTarget } from "@/lib/smoothScroll";
-import type { Accent, Project, ProjectCategory } from "@/lib/types";
+import { CATEGORY_LABEL, pad2 } from "@/lib/data";
+import type { Project } from "@/lib/types";
 import ProjectLinks from "./ProjectLinks";
-
-/** Card colours per accent: [glow, base]. */
-const ACCENT: Record<Accent, [string, string]> = {
-  purple: ["#4d4dff", "#0a0a6e"],
-  cyan: ["#ff0066", "#3d0032"],
-  pink: ["#ff1aa8", "#33004a"],
-  red: ["#ff3355", "#3d0014"],
-};
-const CATEGORY: Record<ProjectCategory, string> = { web: "WEB APP", mobile: "MOBILE APP", mini: "MINI PROJECT" };
 
 const CARD_W = 2.2;
 const CARD_H = 2.9;
@@ -23,111 +15,97 @@ const TEX_W = 512;
 const TEX_H = 676;
 const SCROLL_PER_CARD = 0.6; // viewport heights of scrolling per project
 
-const pad2 = (n: number) => String(n).padStart(2, "0");
+/** Cards are printed index cards: same paper and ink in both themes, like a real object on the desk. */
+const PAPER = "#f6f1e6";
+const INK = "#1b1915";
+const INK_SOFT = "#6d675b";
+const RULE = "#d8cfbd";
+const SIGNAL = "#d4401f";
 
 function cssFont(variable: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(variable).trim() || "sans-serif";
+  return getComputedStyle(document.documentElement).getPropertyValue(variable).trim() || "serif";
 }
 
-/** Draws one project as a glowing card onto a canvas and returns it as a texture. */
+/** Wraps text onto at most `maxLines` lines that fit `width`. */
+function wrap(ctx: CanvasRenderingContext2D, text: string, width: number, maxLines: number): string[] {
+  const words = text.split(" ");
+  const lines: string[] = [];
+  let line = "";
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > width && line) {
+      lines.push(line);
+      line = word;
+      if (lines.length === maxLines) break;
+    } else {
+      line = test;
+    }
+  }
+  if (lines.length < maxLines && line) lines.push(line);
+  if (lines.length === maxLines && words.join(" ") !== lines.join(" ")) {
+    lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, "") + "…";
+  }
+  return lines;
+}
+
+/** Draws one project as a ruled index card onto a canvas and returns it as a texture. */
 function makeCardTexture(project: Project, index: number, total: number): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = TEX_W;
   canvas.height = TEX_H;
   const ctx = canvas.getContext("2d")!;
-  const [glow, base] = ACCENT[project.tags[0]?.accent ?? "purple"];
   const display = cssFont("--font-display");
   const body = cssFont("--font-body");
+  const mono = cssFont("--font-mono");
   const pad = 40;
 
-  ctx.save();
-  ctx.beginPath();
-  ctx.roundRect(4, 4, TEX_W - 8, TEX_H - 8, 40);
-  ctx.clip();
-
-  const bg = ctx.createLinearGradient(0, 0, TEX_W, TEX_H);
-  bg.addColorStop(0, base);
-  bg.addColorStop(1, "#07001a");
-  ctx.fillStyle = bg;
+  ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, TEX_W, TEX_H);
 
-  const halo = ctx.createRadialGradient(TEX_W / 2, TEX_H * 0.37, 8, TEX_W / 2, TEX_H * 0.37, 250);
-  halo.addColorStop(0, `${glow}b0`);
-  halo.addColorStop(1, `${glow}00`);
-  ctx.fillStyle = halo;
-  ctx.fillRect(0, 0, TEX_W, TEX_H);
+  // Index-card ruling: one red header line, faint blue-grey rules below.
+  ctx.fillStyle = SIGNAL;
+  ctx.fillRect(0, 104, TEX_W, 2);
+  ctx.fillStyle = RULE;
+  for (let y = 150; y < TEX_H - 20; y += 38) ctx.fillRect(0, y, TEX_W, 1);
 
-  ctx.strokeStyle = "rgba(255,255,255,0.05)";
-  ctx.lineWidth = 1;
-  for (let x = 32; x < TEX_W; x += 32) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, TEX_H);
-    ctx.stroke();
-  }
-  for (let y = 32; y < TEX_H; y += 32) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(TEX_W, y);
-    ctx.stroke();
-  }
-
-  ctx.textBaseline = "middle";
-  ctx.fillStyle = "rgba(255,255,255,0.6)";
-  ctx.font = `600 24px ${display}`;
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = INK_SOFT;
+  ctx.font = `500 20px ${mono}`;
   ctx.textAlign = "left";
-  ctx.fillText(`${pad2(index + 1)} / ${pad2(total)}`, pad, 56);
+  ctx.fillText(`No. ${pad2(index + 1)} / ${pad2(total)}`, pad, 70);
   ctx.textAlign = "right";
-  ctx.fillStyle = glow;
-  ctx.font = `700 20px ${body}`;
-  ctx.fillText(CATEGORY[project.category], TEX_W - pad, 56);
+  ctx.fillText(CATEGORY_LABEL[project.category].toUpperCase(), TEX_W - pad, 70);
 
-  ctx.textAlign = "center";
-  ctx.font = "150px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
-  ctx.fillText(project.icon, TEX_W / 2, TEX_H * 0.37);
-
+  // Big index numeral
   ctx.textAlign = "left";
-  ctx.fillStyle = "#ffffff";
-  let size = 50;
+  ctx.fillStyle = SIGNAL;
+  ctx.font = `400 150px ${display}`;
+  ctx.fillText(pad2(index + 1), pad - 6, 300);
+
+  ctx.fillStyle = INK;
+  let size = 48;
   do {
-    ctx.font = `700 ${size}px ${display}`;
+    ctx.font = `400 ${size}px ${display}`;
     size -= 2;
-  } while (ctx.measureText(project.name).width > TEX_W - pad * 2 && size > 24);
-  ctx.fillText(project.name, pad, TEX_H - 128);
+  } while (ctx.measureText(project.name).width > TEX_W - pad * 2 && size > 26);
+  ctx.fillText(project.name, pad, 410);
 
-  ctx.fillStyle = "rgba(255,255,255,0.72)";
-  ctx.font = `500 22px ${body}`;
-  ctx.fillText(project.tags.map((t) => t.label).join("  ·  "), pad, TEX_H - 74);
-  ctx.restore();
+  ctx.fillStyle = INK_SOFT;
+  ctx.font = `400 22px ${body}`;
+  wrap(ctx, project.desc, TEX_W - pad * 2, 4).forEach((l, i) => ctx.fillText(l, pad, 464 + i * 38));
 
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = glow;
-  ctx.beginPath();
-  ctx.roundRect(4, 4, TEX_W - 8, TEX_H - 8, 40);
-  ctx.stroke();
+  ctx.fillStyle = INK;
+  ctx.font = `500 18px ${mono}`;
+  ctx.fillText(project.tags.join("  /  "), pad, TEX_H - 36);
+
+  ctx.strokeStyle = "rgba(27,25,21,0.25)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(1, 1, TEX_W - 2, TEX_H - 2);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;
   return texture;
-}
-
-function makeParticles(count: number): THREE.Points {
-  const positions = new Float32Array(count * 3);
-  const colors = new Float32Array(count * 3);
-  const palette = [new THREE.Color("#5c5cff"), new THREE.Color("#ff0066"), new THREE.Color("#ff4d8f"), new THREE.Color("#ffffff")];
-  for (let i = 0; i < count; i++) {
-    const r = 5 + Math.random() * 6;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    positions.set([r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi) * 0.6, r * Math.sin(phi) * Math.sin(theta) - 2], i * 3);
-    colors.set(palette[i % palette.length].toArray(), i * 3);
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  const material = new THREE.PointsMaterial({ size: 0.045, vertexColors: true, transparent: true, opacity: 0.75, depthWrite: false });
-  return new THREE.Points(geometry, material);
 }
 
 interface Props {
@@ -176,25 +154,13 @@ export default function ProjectsCarousel3D({ projects }: Props) {
     const cardGeometry = new THREE.PlaneGeometry(CARD_W, CARD_H);
     const cards: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>[] = [];
 
-    // Decorative centre crystal + orbit line + particles
-    const crystal = new THREE.Group();
-    const outerGeo = new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.05, 1));
-    const innerGeo = new THREE.WireframeGeometry(new THREE.OctahedronGeometry(0.55, 0));
-    const outerMat = new THREE.LineBasicMaterial({ color: "#ff0066", transparent: true, opacity: 0.55 });
-    const innerMat = new THREE.LineBasicMaterial({ color: "#5c5cff", transparent: true, opacity: 0.8 });
-    crystal.add(new THREE.LineSegments(outerGeo, outerMat), new THREE.LineSegments(innerGeo, innerMat));
-    crystal.position.y = 0.1;
-    scene.add(crystal);
-
-    const orbitGeo = new THREE.RingGeometry(radius - 0.01, radius + 0.01, 128);
-    const orbitMat = new THREE.MeshBasicMaterial({ color: "#ff4d8f", transparent: true, opacity: 0.35, side: THREE.DoubleSide });
+    // Faint orbit line the cards travel on
+    const orbitGeo = new THREE.RingGeometry(radius - 0.006, radius + 0.006, 160);
+    const orbitMat = new THREE.MeshBasicMaterial({ color: "#8a8272", transparent: true, opacity: 0.45, side: THREE.DoubleSide });
     const orbit = new THREE.Mesh(orbitGeo, orbitMat);
     orbit.rotation.x = -Math.PI / 2;
     orbit.position.y = -CARD_H / 2 - 0.25;
     scene.add(orbit);
-
-    const particles = makeParticles(420);
-    scene.add(particles);
 
     // Cards need the web fonts loaded before their text is painted onto canvas.
     void document.fonts.ready.then(() => {
@@ -284,7 +250,7 @@ export default function ProjectsCarousel3D({ projects }: Props) {
     // Render loop on GSAP's ticker (same clock as Lenis)
     const worldPos = new THREE.Vector3();
     const targetScale = new THREE.Vector3();
-    const tick = (time: number) => {
+    const tick = () => {
       if (!state.visible) return;
       state.current += (state.target - state.current) * 0.09;
       state.tiltX += (state.mouseY * 0.12 - state.tiltX) * 0.06;
@@ -302,13 +268,10 @@ export default function ProjectsCarousel3D({ projects }: Props) {
         card.material.opacity = 0.18 + Math.pow(depth, 1.6) * 0.82;
         const scale = isFront ? 1.08 : 0.94;
         card.scale.lerp(targetScale.set(scale, scale, 1), 0.1);
-        card.position.y = isFront ? Math.sin(time * 1.6) * 0.08 + 0.05 : 0;
+        card.position.y = isFront ? 0.05 : 0;
         card.renderOrder = Math.round(depth * 100);
       });
 
-      crystal.rotation.y = time * 0.35;
-      crystal.rotation.x = time * 0.18;
-      particles.rotation.y = time * 0.02 + state.current * 0.05;
 
       if (front !== state.last) {
         state.last = front;
@@ -328,14 +291,8 @@ export default function ProjectsCarousel3D({ projects }: Props) {
         c.material.dispose();
       });
       cardGeometry.dispose();
-      outerGeo.dispose();
-      innerGeo.dispose();
-      outerMat.dispose();
-      innerMat.dispose();
       orbitGeo.dispose();
       orbitMat.dispose();
-      particles.geometry.dispose();
-      (particles.material as THREE.Material).dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
@@ -369,13 +326,9 @@ export default function ProjectsCarousel3D({ projects }: Props) {
         <div className="p3d-count" data-anim>
           <span>{pad2(active + 1)}</span> / {pad2(total)}
         </div>
-        <div className="project-tags" data-anim>
-          {project.tags.map((tag) => (
-            <span key={tag.label} className={`tag ${tag.accent}`}>
-              {tag.label}
-            </span>
-          ))}
-        </div>
+        <p className="project-tags" data-anim>
+          {CATEGORY_LABEL[project.category]} — {project.tags.join(" · ")}
+        </p>
         <h3 className="p3d-name" data-anim>
           {project.name}
         </h3>
@@ -398,7 +351,7 @@ export default function ProjectsCarousel3D({ projects }: Props) {
             />
           ))}
         </div>
-        {total > 1 && <div className="p3d-hint">Scroll or click a card to explore ↓</div>}
+        {total > 1 && <div className="p3d-hint">Scroll to flip through, or click a card</div>}
       </div>
     </div>
     </div>

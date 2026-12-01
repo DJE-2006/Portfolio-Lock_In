@@ -1,169 +1,68 @@
-/* ── EXTRA MOTION ── */
+/* ── MOTION ──
+ * One orchestrated moment on load (the hero sets itself like type on a press),
+ * then quiet scroll reveals. Nothing loops forever.
+ */
 
-/* Scroll progress bar */
+/* Scroll progress: a hairline in the signal colour */
 .scroll-progress {
   --scroll: 0;
   position: fixed;
-  top: 0;
+  top: 63px;
   left: 0;
   right: 0;
   z-index: 101;
-  height: 3px;
+  height: 2px;
   transform: scaleX(var(--scroll));
   transform-origin: left;
-  background: linear-gradient(90deg, var(--royal), var(--brand-pink), var(--red));
-  box-shadow: 0 0 10px var(--brand-pink);
+  background: var(--signal);
   pointer-events: none;
 }
 
-/* Nav drops in on load */
-nav {
-  animation: navIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Hero: the name rises out of its own line box, then the rest follows */
+.hero-name-line {
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
 }
 
-@keyframes navIn {
+.hero-name-line {
+  animation: lineUp 0.5s var(--ease) both;
+}
+
+.hero-name-line.indent {
+  animation-delay: 0.05s;
+}
+
+.hero-meta {
+  animation: fadeIn 0.4s var(--ease) both;
+}
+
+.hero-foot {
+  animation: fadeUp 0.4s 0.15s var(--ease) both;
+}
+
+@keyframes lineUp {
   from {
-    opacity: 0;
-    transform: translateY(-100%);
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.35em);
   }
   to {
-    opacity: 1;
+    clip-path: inset(0 0 -10% 0);
     transform: none;
   }
 }
 
-/* Spinning gradient ring around the avatar */
-.avatar-ring {
-  position: relative;
-  isolation: isolate;
-}
-
-.avatar-ring::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 50%;
-  background: conic-gradient(var(--purple2), var(--brand-pink), var(--pink), var(--purple2));
-  animation: spin 6s linear infinite;
-}
-
-.avatar-ring::after {
-  content: '';
-  position: absolute;
-  inset: -10px;
-  z-index: -2;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--glow-cyan), transparent 70%);
-  animation: breathe 3.5s ease-in-out infinite;
-}
-
-.avatar-inner {
-  position: relative;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes breathe {
-  0%, 100% {
-    opacity: 0.5;
-    transform: scale(0.95);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
-/* Gradient text slowly shimmers */
-.grad-text,
-.hero-name .grad {
-  background-size: 200% auto;
-  animation: shimmer 6s ease-in-out infinite alternate;
-}
-
-.grad-text {
-  background-image: linear-gradient(135deg, var(--purple2), var(--cyan2), var(--purple2));
-}
-
-@keyframes shimmer {
-  from {
-    background-position: 0% 50%;
-  }
-  to {
-    background-position: 100% 50%;
-  }
-}
-
-/* Light sweep across primary buttons on hover */
-.btn-primary,
-.nav-cta {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-primary::after,
-.nav-cta::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -75%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transform: skewX(-20deg);
-  pointer-events: none;
-}
-
-.btn-primary:hover::after,
-.nav-cta:hover::after {
-  left: 125%;
-  transition: left 0.7s ease;
-}
-
-/* Icons bounce a little on card hover */
-.skill-icon {
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.skill-card:hover .skill-icon,
-.tool-group:hover .skill-icon {
-  transform: translateY(-4px) rotate(-8deg) scale(1.08);
-}
-
-/* Tool chips pop in one after another when their card scrolls into view */
-.tool-list .stack-chip {
-  opacity: 0;
-}
-
-/* Uses translate/scale (not transform) so the hover lift below still works. */
-.tool-group.visible .tool-list .stack-chip {
-  animation: chipIn 0.45s calc(0.25s + var(--i, 0) * 60ms) cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-@keyframes chipIn {
+@keyframes fadeIn {
   from {
     opacity: 0;
-    translate: 0 8px;
-    scale: 0.85;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
   }
 }
 
-.stack-chip {
-  transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s;
-}
-
-.stack-chip:hover {
-  transform: translateY(-2px);
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 /* Respect users who ask for less motion */
@@ -172,16 +71,14 @@ nav {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 
-  .reveal,
-  .reveal-left,
-  .reveal-right,
-  .tool-list .stack-chip {
+  .js .reveal:not(.visible) {
     opacity: 1;
     transform: none;
   }

@@ -1,12 +1,14 @@
 import { navLinks, profile } from "@/lib/data";
-import ScrollButton from "./ScrollButton";
 import MobileMenu from "./MobileMenu";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Nav() {
   return (
-    <nav>
-      <div className="nav-logo">{profile.logo}</div>
+    <nav aria-label="Main">
+      <a className="nav-logo" href="#hero">
+        {profile.initials}
+        <span>{profile.name}</span>
+      </a>
       <ul className="nav-links">
         {navLinks.map((link) => (
           <li key={link.href}>
@@ -16,9 +18,6 @@ export default function Nav() {
       </ul>
       <div className="nav-actions">
         <ThemeToggle />
-        <ScrollButton targetId="contact" className="nav-cta">
-          Hire Me
-        </ScrollButton>
         <MobileMenu />
       </div>
     </nav>

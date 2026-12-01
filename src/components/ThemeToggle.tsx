@@ -1,8 +1,5 @@
 "use client";
 
-import { useRef } from "react";
-import { flushSync } from "react-dom";
-
 type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
@@ -13,7 +10,7 @@ function applyTheme(theme: Theme) {
   root.style.colorScheme = theme;
   document
     .querySelector('meta[name="theme-color"]:not([media])')
-    ?.setAttribute("content", theme === "light" ? "#f7f4ff" : "#08001f");
+    ?.setAttribute("content", theme === "light" ? "#f2ede3" : "#151411");
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {
@@ -21,10 +18,8 @@ function applyTheme(theme: Theme) {
   }
 }
 
-/** Sun/moon button. Switching spreads the new theme in a circle from the button. */
+/** Sun/moon button. Switching cross-fades the colours. */
 export default function ThemeToggle() {
-  const buttonRef = useRef<HTMLButtonElement>(null);
-
   const toggle = () => {
     const root = document.documentElement;
     const next: Theme = root.dataset.theme === "light" ? "dark" : "light";
@@ -35,41 +30,13 @@ export default function ThemeToggle() {
       return;
     }
 
-    if (!document.startViewTransition) {
-      root.classList.add("theme-fading");
-      applyTheme(next);
-      window.setTimeout(() => root.classList.remove("theme-fading"), 550);
-      return;
-    }
-
-    const rect = buttonRef.current?.getBoundingClientRect();
-    const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 40;
-    const y = rect ? rect.top + rect.height / 2 : 40;
-    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-
-    const transition = document.startViewTransition(() => {
-      flushSync(() => applyTheme(next));
-    });
-
-    transition.ready
-      .then(() => {
-        root.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-          {
-            duration: 700,
-            easing: "cubic-bezier(0.65, 0, 0.35, 1)",
-            pseudoElement: "::view-transition-new(root)",
-          },
-        );
-      })
-      .catch(() => {
-        /* transition skipped — theme already applied */
-      });
+    root.classList.add("theme-fading");
+    applyTheme(next);
+    window.setTimeout(() => root.classList.remove("theme-fading"), 250);
   };
 
   return (
     <button
-      ref={buttonRef}
       type="button"
       className="theme-toggle"
       onClick={toggle}

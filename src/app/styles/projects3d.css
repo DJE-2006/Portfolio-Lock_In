@@ -16,9 +16,8 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* ── PROJECTS: 3D carousel (desktop / large tablets) ── */
+/* ── PROJECTS: 3D index-card ring (desktop / large tablets) ── */
 #projects.projects-3d {
-  max-width: 1240px;
   padding-bottom: 0;
 }
 
@@ -31,28 +30,16 @@ html.lenis body {
   height: 100vh;
   min-height: 560px;
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   align-items: center;
   gap: var(--space-10);
-  padding-top: 72px; /* clear the fixed nav while pinned */
+  padding-top: 64px; /* clear the fixed nav while pinned */
 }
 
 .p3d-canvas {
   position: relative;
   height: min(76vh, 660px);
   min-height: 420px;
-}
-
-/* soft glow pool under the ring */
-.p3d-canvas::before {
-  content: '';
-  position: absolute;
-  inset: 18% 8% 4%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, var(--glow-cyan), transparent 65%);
-  filter: blur(30px);
-  opacity: 0.6;
-  pointer-events: none;
 }
 
 .p3d-gl {
@@ -65,94 +52,79 @@ html.lenis body {
 
 .p3d-panel {
   position: relative;
-  padding: var(--space-8);
-  border-radius: 24px;
-  background: linear-gradient(160deg, var(--panel-from), var(--panel-to));
-  border: 1px solid rgba(255, 0, 102, 0.28);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  border-top: 1px solid var(--rule-strong);
+  padding-top: var(--space-5);
 }
 
 .p3d-count {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--muted);
-  margin-bottom: var(--space-4);
-  letter-spacing: 0.06em;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+  margin-bottom: var(--space-6);
 }
 
 .p3d-count span {
-  font-size: 2.6rem;
-  color: var(--brand-pink);
+  font-family: var(--font-display);
+  font-size: 3.5rem;
   line-height: 1;
+  color: var(--signal);
+  margin-right: var(--space-1);
+}
+
+.p3d-panel .project-tags {
+  text-transform: none;
+  margin-bottom: var(--space-3);
 }
 
 .p3d-name {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-  line-height: 1.1;
-  margin-bottom: var(--space-3);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  margin-bottom: var(--space-4);
 }
 
 .p3d-desc {
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.75;
+  color: var(--ink-2);
   margin-bottom: var(--space-6);
-}
-
-.p3d-panel .project-actions {
-  max-width: 340px;
 }
 
 .p3d-dots {
   display: flex;
-  gap: var(--space-2);
-  margin-top: var(--space-8);
+  gap: var(--space-1);
+  margin-top: var(--space-10);
 }
 
 .p3d-dot {
-  width: 28px;
-  height: 6px;
-  border-radius: 6px;
+  width: 24px;
+  height: 24px;
   border: none;
   padding: 0;
   cursor: pointer;
-  background: var(--track);
-  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
+  background: linear-gradient(var(--rule), var(--rule)) center / 100% 2px no-repeat;
+  transition: background-size 0.3s var(--ease);
 }
 
 .p3d-dot:hover {
-  background: var(--border2);
+  background-image: linear-gradient(var(--ink-3), var(--ink-3));
 }
 
 .p3d-dot.active {
-  width: 52px;
-  background: linear-gradient(90deg, var(--royal), var(--brand-pink));
-  box-shadow: 0 0 12px var(--glow-cyan);
-}
-
-.p3d-dot:focus-visible {
-  outline: 2px solid var(--cyan2);
-  outline-offset: 3px;
+  background-image: linear-gradient(var(--signal), var(--signal));
+  background-size: 100% 4px;
 }
 
 .p3d-hint {
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--dim);
+  color: var(--ink-3);
 }
 
 @media (max-width: 1100px) {
   .p3d-stage {
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: var(--space-6);
-  }
-
-  .p3d-panel {
-    padding: var(--space-6);
   }
 }

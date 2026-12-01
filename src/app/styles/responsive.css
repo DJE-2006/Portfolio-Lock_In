@@ -1,100 +1,70 @@
-/* ── RESPONSIVE: every screen from 320px phones to wide desktops ── */
-
-/* Nav items never get squashed */
-.nav-logo,
-.theme-toggle,
-.nav-cta {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
+/* ── RESPONSIVE: 320px phones to wide desktops ── */
 
 /* ── Mobile menu (hamburger) ── */
 .nav-menu-btn {
   display: none;
   position: relative;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  border: 1px solid var(--border2);
-  background: var(--surface);
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--rule);
+  background: transparent;
   cursor: pointer;
 }
 
 .nav-menu-btn span {
   position: absolute;
-  left: 12px;
-  right: 12px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--text);
-  transition: top 0.3s, transform 0.3s, opacity 0.2s;
+  left: 9px;
+  right: 9px;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform 0.3s var(--ease), opacity 0.2s, top 0.3s var(--ease);
 }
 
-.nav-menu-btn span:nth-child(1) { top: 15px; }
-.nav-menu-btn span:nth-child(2) { top: 21px; }
-.nav-menu-btn span:nth-child(3) { top: 27px; }
+.nav-menu-btn span:nth-child(1) { top: 12px; }
+.nav-menu-btn span:nth-child(2) { top: 17px; }
+.nav-menu-btn span:nth-child(3) { top: 22px; }
 
-.nav-menu-btn.open span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.nav-menu-btn.open span:nth-child(1) { top: 17px; transform: rotate(45deg); }
 .nav-menu-btn.open span:nth-child(2) { opacity: 0; }
-.nav-menu-btn.open span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
-
-.nav-menu-btn:focus-visible {
-  outline: 2px solid var(--cyan2);
-  outline-offset: 3px;
-}
+.nav-menu-btn.open span:nth-child(3) { top: 17px; transform: rotate(-45deg); }
 
 .mobile-menu {
-  position: absolute;
-  top: 100%;
+  position: fixed;
+  top: 64px;
   left: 0;
   right: 0;
-  padding: var(--space-3) var(--space-4) var(--space-5);
-  background: var(--bg);
-  border-bottom: 1px solid var(--border2);
-  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.25);
-  max-height: calc(100dvh - 72px);
+  max-height: calc(100svh - 64px);
   overflow-y: auto;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-strong);
+  padding: var(--space-2) var(--gutter) var(--space-6);
 }
 
 .mobile-menu.open {
-  animation: menuIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: menuIn 0.3s var(--ease);
 }
 
 .mobile-menu ul {
   list-style: none;
-  display: grid;
-  gap: var(--space-1);
 }
 
 .mobile-menu li {
-  animation: menuItem 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  border-bottom: 1px solid var(--rule);
+  animation: fadeUp 0.35s var(--ease) both;
 }
 
 .mobile-menu li a {
   display: block;
-  padding: var(--space-3) var(--space-4);
-  border-radius: 12px;
-  color: var(--text);
+  padding: var(--space-4) 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.1;
   text-decoration: none;
-  font-weight: 500;
-  font-size: 1rem;
 }
 
 .mobile-menu li a:hover,
 .mobile-menu li a:focus-visible {
-  background: var(--surface2);
-  color: var(--cyan2);
-  outline: none;
-}
-
-.mobile-menu-cta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  margin-top: var(--space-3);
-  text-decoration: none;
+  color: var(--signal);
 }
 
 @keyframes menuIn {
@@ -104,43 +74,8 @@
   }
 }
 
-@keyframes menuItem {
-  from {
-    opacity: 0;
-    transform: translateX(-10px);
-  }
-}
-
-/* Long names / two-column grids must be allowed to shrink inside a single column */
-.about-grid > *,
-.contact-grid > * {
-  min-width: 0;
-}
-
-/* Card grids: never demand a column wider than the screen (320px phones) */
-.projects-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-}
-
-.tools-grid,
-.testi-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-}
-
-.skills-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-}
-
-.trip-takeaways {
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-}
-
-/* ── Tablets & phones held sideways: links don't fit, switch to the menu ── */
-@media (max-width: 960px) {
-  nav {
-    padding: var(--space-3) var(--space-5);
-  }
-
+/* ── Links don't fit: switch to the menu ── */
+@media (max-width: 1040px) {
   .nav-links {
     display: none;
   }
@@ -148,134 +83,273 @@
   .nav-menu-btn {
     display: block;
   }
-
-  .nav-actions {
-    gap: var(--space-2);
-  }
 }
 
+/* ── Tablets ── */
 @media (max-width: 900px) {
-  /* sit the sticky trip progress card just under the nav */
+  .section-head,
+  .about-grid,
+  .contact-grid,
+  .toolbox {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-head {
+    row-gap: var(--space-5);
+  }
+
+  .section-desc {
+    justify-self: start;
+  }
+
+  .about-grid,
+  .contact-grid {
+    gap: var(--space-12);
+  }
+
+  .skill-row {
+    grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 1.3fr);
+    row-gap: var(--space-2);
+  }
+
+  .skill-uses {
+    grid-column: 2;
+  }
+
+  .skill-desc {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svc:not(:nth-child(3n + 1)) {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .svc:nth-child(2n) {
+    padding-left: var(--space-6);
+    border-left: 1px solid var(--rule);
+  }
+
+  .trip-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  /* Rail becomes a slim sticky header strip */
   .trip-rail {
-    top: 78px;
+    top: 64px;
+    z-index: 5;
+    background: var(--paper);
+    padding-bottom: var(--space-2);
+  }
+
+  .trip-rail-now {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+
+  .trip-rail-count {
+    font-size: 1.8rem;
+  }
+
+  .trip-rail-bar {
+    margin-bottom: 0;
+  }
+
+  .trip-rail-list {
+    display: none;
+  }
+
+  .trip-stops {
+    gap: var(--space-16);
+  }
+
+  .trip-takeaways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* ── Phones ── */
-@media (max-width: 480px) {
+@media (max-width: 640px) {
+  /* Phone columns are too narrow for justified text; it leaves gaps between words. */
+  .about-text p {
+    text-align: left;
+  }
+
+  body {
+    font-size: 1rem;
+  }
+
   section {
-    padding: var(--space-16) var(--space-4);
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-10);
+  }
+
+  .nav-logo span {
+    display: none;
   }
 
   #hero {
-    padding: var(--space-24) var(--space-4) var(--space-16);
+    min-height: auto;
+    padding-top: calc(64px + var(--space-6));
+    padding-bottom: 0;
   }
 
-  .hero-badge {
-    font-size: 0.68rem;
-    letter-spacing: 0.04em;
-    padding: var(--space-2) var(--space-3);
+  .hero-status {
+    margin-left: 0;
   }
 
-  .about-card {
-    padding: var(--space-6) var(--space-4);
+  .hero-name {
+    font-size: clamp(3.2rem, 17vw, 5.5rem);
+    margin: var(--space-8) 0 var(--space-8);
   }
 
-  .about-stats {
-    gap: var(--space-2);
+  .hero-name-line.indent {
+    padding-left: 0.5em;
   }
 
-  .stat-box {
-    padding: var(--space-3) var(--space-2);
+  .hero-foot {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
   }
 
-  .stat-num {
-    font-size: 1.5rem;
+  .hero-lede {
+    display: contents;
   }
 
-  .stat-label {
+  .hero-lede p {
+    font-size: 1.1rem;
+    margin-bottom: 0;
+  }
+
+  .hero-actions {
+    grid-column: 1 / -1;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .hero-figure figcaption {
     font-size: 0.62rem;
-    letter-spacing: 0.04em;
+  }
+
+  .skill-row,
+  .project-row,
+  .tl-item {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .skill-uses,
+  .skill-desc,
+  .project-body,
+  .tl-main {
+    grid-column: 2;
+    grid-row: auto;
+  }
+
+  .tl-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tl-main {
+    grid-column: 1;
+  }
+
+  .project-head {
+    grid-column: 2;
+  }
+
+  .project-row {
+    padding: var(--space-6) 0;
+  }
+
+  .toolbox-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .services,
+  .trip-takeaways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .svc,
+  .svc:nth-child(2n) {
+    padding: var(--space-5) 0 var(--space-6);
+    border-left: none;
+  }
+
+  .svc-title {
+    margin-top: var(--space-3);
+  }
+
+  .fact,
+  .contact-link {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+
+  .trip-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trip-meta > div + div {
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .trip-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-6);
+  }
+
+  .trip-stat:nth-child(3) {
+    padding-left: 0;
+    border-left: none;
   }
 
   .trip-body {
-    padding: var(--space-5) var(--space-4);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trip-desc,
+  .trip-highlights {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .trip-quote {
+    padding-left: var(--space-5);
+  }
+
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .btn-submit {
+    justify-self: stretch;
+    justify-content: center;
+  }
+
+  .footer-inner {
+    flex-direction: column;
   }
 }
 
-/* ── Small phones (iPhone SE 1st gen, older Androids) ── */
-@media (max-width: 400px) {
-  nav {
-    padding: var(--space-3) var(--space-4);
-  }
-
-  /* "Hire Me" lives inside the menu panel instead */
-  .nav-cta {
-    display: none;
-  }
-
-  .nav-logo {
-    font-size: 1.15rem;
-  }
-}
-
-/* ── Touch screens: comfortable tap targets (~44px) ── */
+/* Touch screens: no hover-only affordances, bigger hit areas */
 @media (pointer: coarse) {
-  .nav-cta,
-  .filter-btn,
-  .proj-btn {
-    min-height: 44px;
+  .filter-btn {
+    padding: var(--space-2) 0;
   }
 
-  .theme-toggle,
-  .social-icon {
-    width: 44px;
-    height: 44px;
-  }
-
-  .footer-links a {
-    display: inline-block;
-    padding: var(--space-3) var(--space-2);
-  }
-
-  /* Tablets in landscape still show the link row — make each link tappable */
-  .nav-links a {
-    display: inline-block;
-    padding: var(--space-3) var(--space-1);
-  }
-
-  .nav-links a::after {
-    bottom: 0.45rem;
-  }
-}
-
-/* ── Short screens (phones held sideways): fit the loading intro ── */
-@media (max-height: 520px) {
-  .intro-hud {
-    inset: 12px;
-  }
-
-  .intro-hud-text,
-  .intro-role {
-    display: none;
-  }
-
-  .intro-mark {
-    width: 54px;
-    height: 54px;
-    margin-bottom: var(--space-3);
-  }
-
-  .intro-name {
-    font-size: clamp(1.3rem, 4vw, 1.9rem);
-  }
-
-  .intro-bar {
-    margin-top: var(--space-4);
-  }
-
-  .intro-skipbtn {
-    top: 22px;
-    right: 30px;
+  .trip-rail-item {
+    padding: var(--space-3) 0;
   }
 }
