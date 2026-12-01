@@ -6,7 +6,7 @@
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
-  gap: 4rem;
+  gap: var(--space-16);
   align-items: center;
 }
 
@@ -18,7 +18,7 @@
   background: linear-gradient(135deg, rgba(51, 51, 255, 0.12), rgba(255, 0, 102, 0.06));
   border: 1px solid var(--border);
   border-radius: 24px;
-  padding: 2rem;
+  padding: var(--space-8);
   position: relative;
   overflow: hidden;
 }
@@ -39,7 +39,7 @@
   border-radius: 50%;
   background: linear-gradient(135deg, var(--purple), var(--cyan));
   padding: 3px;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto var(--space-6);
   display: block;
 }
 
@@ -69,15 +69,15 @@
 .about-stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
 }
 
 .stat-box {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 1rem;
+  padding: var(--space-4);
   text-align: center;
 }
 
@@ -94,7 +94,7 @@
 .stat-label {
   font-size: 0.75rem;
   color: var(--muted);
-  margin-top: 0.25rem;
+  margin-top: var(--space-1);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -103,7 +103,7 @@
   font-family: var(--font-display);
   font-size: 1.6rem;
   font-weight: 700;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
   color: var(--text);
 }
 
@@ -111,14 +111,14 @@
   color: var(--muted);
   line-height: 1.8;
   font-size: 0.975rem;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 }
 
 .stack-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
 }
 
 .stack-chip {
@@ -126,7 +126,7 @@
   border: 1px solid var(--border);
   color: var(--muted);
   font-size: 0.8rem;
-  padding: 0.3rem 0.8rem;
+  padding: var(--space-1) var(--space-3);
   border-radius: 100px;
   transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
@@ -145,14 +145,14 @@
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.25rem;
+  gap: var(--space-5);
 }
 
 .skill-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
-  padding: 1.5rem;
+  padding: var(--space-6);
   transition: border-color 0.3s, background 0.3s, transform 0.3s;
   cursor: default;
   position: relative;
@@ -216,7 +216,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1.3rem;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 }
 
 .skill-icon.purple {
@@ -243,14 +243,14 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
-  margin-bottom: 0.3rem;
+  margin-bottom: var(--space-1);
 }
 
 .skill-desc {
   color: var(--muted);
   font-size: 0.85rem;
   line-height: 1.6;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 }
 
 .skill-bar {
@@ -286,7 +286,7 @@
 .skill-pct {
   font-size: 0.75rem;
   color: var(--dim);
-  margin-top: 0.4rem;
+  margin-top: var(--space-2);
   text-align: right;
 }
 
@@ -297,16 +297,16 @@
 
 .filter-bar {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-2);
   flex-wrap: wrap;
-  margin-bottom: 2.5rem;
+  margin-bottom: var(--space-10);
 }
 
 .filter-btn {
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--muted);
-  padding: 0.4rem 1rem;
+  padding: var(--space-2) var(--space-4);
   border-radius: 100px;
   font-size: 0.82rem;
   font-weight: 500;
@@ -325,7 +325,7 @@
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
+  gap: var(--space-6);
 }
 
 .project-card {
@@ -367,19 +367,19 @@
 }
 
 .project-body {
-  padding: 1.25rem;
+  padding: var(--space-5);
 }
 
 .project-tags {
   display: flex;
-  gap: 0.4rem;
+  gap: var(--space-2);
   flex-wrap: wrap;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-3);
 }
 
 .tag {
   font-size: 0.7rem;
-  padding: 0.2rem 0.6rem;
+  padding: var(--space-1) var(--space-2);
   border-radius: 100px;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -413,24 +413,24 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.05rem;
-  margin-bottom: 0.4rem;
+  margin-bottom: var(--space-2);
 }
 
 .project-desc {
   color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.65;
-  margin-bottom: 1.25rem;
+  margin-bottom: var(--space-5);
 }
 
 .project-actions {
   display: flex;
-  gap: 0.6rem;
+  gap: var(--space-2);
 }
 
 .proj-btn {
   flex: 1;
-  padding: 0.5rem;
+  padding: var(--space-2);
   border-radius: 10px;
   font-size: 0.8rem;
   font-weight: 600;

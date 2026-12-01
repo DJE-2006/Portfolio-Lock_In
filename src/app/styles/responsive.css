@@ -49,7 +49,7 @@
   top: 100%;
   left: 0;
   right: 0;
-  padding: 0.75rem 1rem 1.25rem;
+  padding: var(--space-3) var(--space-4) var(--space-5);
   background: var(--bg);
   border-bottom: 1px solid var(--border2);
   box-shadow: 0 24px 40px rgba(0, 0, 0, 0.25);
@@ -64,7 +64,7 @@
 .mobile-menu ul {
   list-style: none;
   display: grid;
-  gap: 0.2rem;
+  gap: var(--space-1);
 }
 
 .mobile-menu li {
@@ -73,7 +73,7 @@
 
 .mobile-menu li a {
   display: block;
-  padding: 0.85rem 1rem;
+  padding: var(--space-3) var(--space-4);
   border-radius: 12px;
   color: var(--text);
   text-decoration: none;
@@ -93,7 +93,7 @@
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  margin-top: 0.75rem;
+  margin-top: var(--space-3);
   text-decoration: none;
 }
 
@@ -138,7 +138,7 @@
 /* ── Tablets & phones held sideways: links don't fit, switch to the menu ── */
 @media (max-width: 960px) {
   nav {
-    padding: 0.7rem 1.25rem;
+    padding: var(--space-3) var(--space-5);
   }
 
   .nav-links {
@@ -150,7 +150,7 @@
   }
 
   .nav-actions {
-    gap: 0.6rem;
+    gap: var(--space-2);
   }
 }
 
@@ -164,29 +164,29 @@
 /* ── Phones ── */
 @media (max-width: 480px) {
   section {
-    padding: 4.5rem 1.1rem;
+    padding: var(--space-16) var(--space-4);
   }
 
   #hero {
-    padding: 6rem 1.1rem 4rem;
+    padding: var(--space-24) var(--space-4) var(--space-16);
   }
 
   .hero-badge {
     font-size: 0.68rem;
     letter-spacing: 0.04em;
-    padding: 0.35rem 0.85rem;
+    padding: var(--space-2) var(--space-3);
   }
 
   .about-card {
-    padding: 1.5rem 1.1rem;
+    padding: var(--space-6) var(--space-4);
   }
 
   .about-stats {
-    gap: 0.6rem;
+    gap: var(--space-2);
   }
 
   .stat-box {
-    padding: 0.85rem 0.5rem;
+    padding: var(--space-3) var(--space-2);
   }
 
   .stat-num {
@@ -199,14 +199,14 @@
   }
 
   .trip-body {
-    padding: 1.35rem 1.1rem;
+    padding: var(--space-5) var(--space-4);
   }
 }
 
 /* ── Small phones (iPhone SE 1st gen, older Androids) ── */
 @media (max-width: 400px) {
   nav {
-    padding: 0.7rem 0.9rem;
+    padding: var(--space-3) var(--space-4);
   }
 
   /* "Hire Me" lives inside the menu panel instead */
@@ -235,13 +235,13 @@
 
   .footer-links a {
     display: inline-block;
-    padding: 0.7rem 0.5rem;
+    padding: var(--space-3) var(--space-2);
   }
 
   /* Tablets in landscape still show the link row — make each link tappable */
   .nav-links a {
     display: inline-block;
-    padding: 0.75rem 0.15rem;
+    padding: var(--space-3) var(--space-1);
   }
 
   .nav-links a::after {
@@ -263,7 +263,7 @@
   .intro-mark {
     width: 54px;
     height: 54px;
-    margin-bottom: 0.75rem;
+    margin-bottom: var(--space-3);
   }
 
   .intro-name {
@@ -271,7 +271,7 @@
   }
 
   .intro-bar {
-    margin-top: 1.1rem;
+    margin-top: var(--space-4);
   }
 
   .intro-skipbtn {

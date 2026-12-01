@@ -34,8 +34,21 @@
   --panel-to: var(--deep);
   --nav-bg: rgba(8, 0, 31, 0.8);
   --track: rgba(255, 255, 255, 0.08);
-  --font-display: var(--font-display-face), 'Space Grotesk', system-ui, sans-serif;
-  --font-body: var(--font-body-face), 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: var(--font-sans-face), 'Inter', system-ui, sans-serif;
+  --font-body: var(--font-sans-face), 'Inter', system-ui, sans-serif;
+  /* Spacing scale: 4px base. Use these for all padding / margin / gap. */
+  --space-1: 0.25rem;  /* 4px  */
+  --space-2: 0.5rem;   /* 8px  */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+  --space-24: 6rem;    /* 96px */
 }
 
 html {
@@ -72,7 +85,7 @@ nav {
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 1rem 2rem;
+  padding: var(--space-4) var(--space-8);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -93,7 +106,7 @@ nav {
 
 .nav-links {
   display: flex;
-  gap: 2rem;
+  gap: var(--space-8);
   list-style: none;
 }
 
@@ -130,7 +143,7 @@ nav {
   background: linear-gradient(135deg, var(--purple), var(--cyan));
   color: #fff;
   border: none;
-  padding: 0.5rem 1.25rem;
+  padding: var(--space-2) var(--space-5);
   border-radius: 100px;
   font-size: 0.85rem;
   font-weight: 600;
@@ -152,7 +165,7 @@ nav {
   justify-content: center;
   position: relative;
   overflow: hidden;
-  padding: 6rem 2rem 4rem;
+  padding: var(--space-24) var(--space-8) var(--space-16);
 }
 
 .hero-canvas {
@@ -171,17 +184,17 @@ nav {
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   background: rgba(51, 51, 255, 0.15);
   border: 1px solid rgba(51, 51, 255, 0.35);
   color: #8a8aff;
-  padding: 0.35rem 1rem;
+  padding: var(--space-2) var(--space-4);
   border-radius: 100px;
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-8);
   animation: fadeUp 0.8s ease both;
 }
 
@@ -223,7 +236,7 @@ nav {
   font-size: clamp(1rem, 2.5vw, 1.3rem);
   color: var(--cyan2);
   font-weight: 500;
-  margin: 1rem 0 0.5rem;
+  margin: var(--space-4) 0 var(--space-2);
   min-height: 2rem;
   animation: fadeUp 0.8s 0.2s ease both;
 }
@@ -232,14 +245,14 @@ nav {
   color: var(--muted);
   font-size: clamp(0.95rem, 1.8vw, 1.05rem);
   max-width: 540px;
-  margin: 0.75rem auto 2.5rem;
+  margin: var(--space-3) auto var(--space-10);
   animation: fadeUp 0.8s 0.3s ease both;
   line-height: 1.75;
 }
 
 .hero-btns {
   display: flex;
-  gap: 1rem;
+  gap: var(--space-4);
   justify-content: center;
   flex-wrap: wrap;
   animation: fadeUp 0.8s 0.4s ease both;
@@ -249,7 +262,7 @@ nav {
   background: linear-gradient(135deg, var(--purple), var(--cyan));
   color: #fff;
   border: none;
-  padding: 0.75rem 1.75rem;
+  padding: var(--space-3) var(--space-8);
   border-radius: 100px;
   font-weight: 600;
   font-size: 0.95rem;
@@ -268,7 +281,7 @@ nav {
   background: transparent;
   color: var(--text);
   border: 1px solid var(--border2);
-  padding: 0.75rem 1.75rem;
+  padding: var(--space-3) var(--space-8);
   border-radius: 100px;
   font-weight: 600;
   font-size: 0.95rem;
@@ -285,9 +298,9 @@ nav {
 
 .hero-socials {
   display: flex;
-  gap: 1rem;
+  gap: var(--space-4);
   justify-content: center;
-  margin-top: 2.5rem;
+  margin-top: var(--space-10);
   animation: fadeUp 0.8s 0.5s ease both;
 }
 
@@ -329,7 +342,7 @@ nav {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   color: var(--dim);
   font-size: 0.75rem;
   letter-spacing: 0.1em;
@@ -372,7 +385,7 @@ nav {
 
 /* ── SECTION BASE ── */
 section {
-  padding: 6rem 2rem;
+  padding: var(--space-24) var(--space-8);
   max-width: 1100px;
   margin: 0 auto;
 }
@@ -383,7 +396,7 @@ section {
   text-transform: uppercase;
   color: var(--cyan2);
   font-weight: 600;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-3);
 }
 
 .section-title {
@@ -392,7 +405,7 @@ section {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.01em;
-  margin-bottom: 1.25rem;
+  margin-bottom: var(--space-5);
 }
 
 .section-desc {
@@ -400,6 +413,6 @@ section {
   font-size: 1.05rem;
   max-width: 540px;
   line-height: 1.75;
-  margin-bottom: 3rem;
+  margin-bottom: var(--space-12);
 }
 

@@ -5,7 +5,7 @@
 
 .timeline-wrap {
   position: relative;
-  padding-left: 2rem;
+  padding-left: var(--space-8);
 }
 
 .timeline-wrap::before {
@@ -20,8 +20,8 @@
 
 .tl-item {
   position: relative;
-  padding-left: 2rem;
-  padding-bottom: 2.5rem;
+  padding-left: var(--space-8);
+  padding-bottom: var(--space-10);
 }
 
 .tl-dot {
@@ -55,20 +55,20 @@
   color: var(--dim);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 0.3rem;
+  margin-bottom: var(--space-1);
 }
 
 .tl-title {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.05rem;
-  margin-bottom: 0.2rem;
+  margin-bottom: var(--space-1);
 }
 
 .tl-sub {
   font-size: 0.875rem;
   color: var(--purple2);
-  margin-bottom: 0.4rem;
+  margin-bottom: var(--space-2);
   font-weight: 500;
 }
 
@@ -86,14 +86,14 @@
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 .svc-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 1.5rem;
+  padding: var(--space-6);
   text-align: center;
   transition: transform 0.3s, border-color 0.3s;
 }
@@ -105,7 +105,7 @@
 
 .svc-emoji {
   font-size: 2rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-3);
   display: block;
 }
 
@@ -113,7 +113,7 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.95rem;
-  margin-bottom: 0.4rem;
+  margin-bottom: var(--space-2);
 }
 
 .svc-desc {
@@ -130,14 +130,14 @@
 .testi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
+  gap: var(--space-5);
 }
 
 .testi-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
-  padding: 1.5rem;
+  padding: var(--space-6);
   position: relative;
 }
 
@@ -157,15 +157,15 @@
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.75;
-  margin-bottom: 1.25rem;
-  padding-top: 1.5rem;
+  margin-bottom: var(--space-5);
+  padding-top: var(--space-6);
   font-style: italic;
 }
 
 .testi-author {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 .testi-avatar {
@@ -195,7 +195,7 @@
   color: #ff0099;
   font-size: 0.8rem;
   letter-spacing: 0.1em;
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--space-1);
 }
 
 /* ── CONTACT ── */
@@ -206,7 +206,7 @@
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
-  gap: 3rem;
+  gap: var(--space-12);
   align-items: start;
 }
 
@@ -214,26 +214,26 @@
   font-family: var(--font-display);
   font-size: 1.4rem;
   font-weight: 700;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 }
 
 .contact-info p {
   color: var(--muted);
   font-size: 0.95rem;
   line-height: 1.75;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-8);
 }
 
 .contact-links {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 .contact-link {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--space-3);
   color: var(--muted);
   font-size: 0.9rem;
   transition: color 0.2s;
@@ -259,18 +259,18 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 24px;
-  padding: 2rem;
+  padding: var(--space-8);
 }
 
 .form-group {
-  margin-bottom: 1.25rem;
+  margin-bottom: var(--space-5);
 }
 
 .form-label {
   display: block;
   font-size: 0.8rem;
   color: var(--muted);
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-2);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   font-weight: 500;
@@ -281,7 +281,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 0.75rem 1rem;
+  padding: var(--space-3) var(--space-4);
   color: var(--text);
   font-family: var(--font-body);
   font-size: 0.9rem;
@@ -306,13 +306,13 @@ textarea.form-input {
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 /* ── FOOTER ── */
 footer {
   border-top: 1px solid var(--border);
-  padding: 2.5rem 2rem;
+  padding: var(--space-10) var(--space-8);
   text-align: center;
 }
 
@@ -323,7 +323,7 @@ footer {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 .footer-logo {
@@ -341,7 +341,7 @@ footer {
 
 .footer-links {
   display: flex;
-  gap: 1.5rem;
+  gap: var(--space-6);
 }
 
 .footer-links a {
@@ -424,7 +424,7 @@ footer {
 /* ── RESPONSIVE ── */
 @media (max-width: 768px) {
   nav {
-    padding: 0.8rem 1rem;
+    padding: var(--space-3) var(--space-4);
   }
 
   .nav-links {
@@ -441,6 +441,6 @@ footer {
   }
 
   .hero-content {
-    padding: 0 1rem;
+    padding: 0 var(--space-4);
   }
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import "./styles/base.css";
 import "./styles/sections.css";
@@ -20,20 +20,15 @@ import "./styles/projects3d.css";
  */
 const themeScript = `(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}}catch(e){t="dark"}r.dataset.theme=t;r.style.colorScheme=t;try{r.classList.add(sessionStorage.getItem("introSeen")?"intro-skip":"intro-playing")}catch(e){r.classList.add("intro-playing")}})();`;
 
-/** Headings: geometric, techy, modern. Max weight is 700, so 800 in CSS renders as 700. */
-const displayFont = Space_Grotesk({
+/**
+ * Minimal single-family type: Inter for headings and body.
+ * Variable font, so every weight (100–900) is available from one file;
+ * hierarchy comes from weight and size, not from a second typeface.
+ */
+const sansFont = Inter({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display-face",
-  display: "swap",
-});
-
-/** Body text: friendly and very readable at small sizes on phones. */
-const bodyFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-body-face",
+  variable: "--font-sans-face",
   display: "swap",
 });
 
@@ -65,7 +60,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // suppressHydrationWarning: themeScript sets data-theme before React hydrates.
-    <html lang="en" className={`${displayFont.variable} ${bodyFont.variable}`} suppressHydrationWarning>
+    <html lang="en" className={sansFont.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

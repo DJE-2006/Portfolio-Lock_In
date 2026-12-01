@@ -1,7 +1,7 @@
 /* ── TOOLBOX (under Skills) ── */
 .tools-head {
   text-align: center;
-  margin: 4rem 0 2rem;
+  margin: var(--space-16) 0 var(--space-8);
 }
 
 .tools-title {
@@ -13,7 +13,7 @@
 .tools-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
+  gap: var(--space-5);
 }
 
 .tool-group {
@@ -21,7 +21,7 @@
   border: 1px solid var(--border);
   border-top: 3px solid var(--tool-accent, var(--purple2));
   border-radius: 20px;
-  padding: 1.5rem;
+  padding: var(--space-6);
   transition: border-color 0.3s;
 }
 
@@ -37,8 +37,8 @@
 .tool-group-head {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  margin-bottom: 1.1rem;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 .tool-group-head .skill-icon {
@@ -55,5 +55,5 @@
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
