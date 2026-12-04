@@ -193,3 +193,162 @@ footer {
   opacity: 0;
   transform: translateY(12px);
 }
+
+/* ── CERTIFICATES SLIDER ── */
+.certs {
+  margin-top: var(--space-16);
+}
+
+.certs-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.certs-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+}
+
+.certs-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.certs-count,
+.cert-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.certs-count {
+  margin-right: var(--space-2);
+}
+
+.certs-btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--rule-strong);
+  background: none;
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.certs-btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.certs-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.certs-track {
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  /* Whole cards per view, so every scroll stop lands on a card edge. */
+  --per-view: 3;
+  --cert-gap: var(--space-6);
+  grid-auto-columns: calc((100% - (var(--per-view) - 1) * var(--cert-gap)) / var(--per-view));
+  gap: var(--cert-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-bottom: var(--space-2);
+}
+
+.certs-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cert-card {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cert-frame {
+  display: block;
+  aspect-ratio: 3 / 2;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+}
+
+.cert-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s var(--ease);
+}
+
+.cert-card:hover .cert-frame img {
+  transform: scale(1.03);
+}
+
+.cert-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.cert-meta span:last-child {
+  color: var(--signal);
+}
+
+.cert-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  margin-top: var(--space-2);
+}
+
+.cert-issuer {
+  color: var(--ink-3);
+  margin: var(--space-1) 0 var(--space-2);
+}
+
+.cert-desc {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.cert-link {
+  align-self: flex-start;
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 960px) {
+  .certs-track {
+    --per-view: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .certs-track {
+    grid-auto-columns: 85%;
+    --cert-gap: var(--space-4);
+  }
+
+  .certs-title {
+    font-size: 1.35rem;
+  }
+}

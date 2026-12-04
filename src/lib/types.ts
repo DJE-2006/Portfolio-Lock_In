@@ -47,6 +47,19 @@ export interface TimelineItem {
   desc: string;
 }
 
+export interface Certificate {
+  title: string;
+  issuer: string;
+  /** e.g. "Certificate" or "Course badge". */
+  kind: string;
+  date: string;
+  desc: string;
+  /** PDF path under /public. */
+  file: string;
+  /** Preview image path under /public. */
+  image: string;
+}
+
 export interface Service {
   title: string;
   desc: string;

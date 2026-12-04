@@ -1,4 +1,5 @@
 import type {
+  Certificate,
   ContactLink,
   Fact,
   NavLink,
@@ -150,10 +151,19 @@ export const projects: Project[] = [
   },
 ];
 
-/** Only real milestones belong here — add internships, certificates, and awards as you earn them. */
+/** Only real milestones belong here — add internships and awards as you earn them. Certificates go in `certificates` below. */
 export const timeline: TimelineItem[] = [
   { date: "Nov 2026", title: "Industry immersion — Davao Day Tour", sub: "Jairosoft, Inc. & PLDT VITRO", desc: "Visited a software company and a hyperscale data center with our BSIT class to see Agile development, software architecture, and data center operations up close." },
   { date: "Now", title: "BS Information Technology", sub: "Holy Cross of Davao College · 3rd year", desc: "Third year of the BSIT program: web development, programming, databases, and networking." },
+];
+
+/** Shown in the Journey slider, oldest first. PDFs and previews live in /public/certificates. */
+export const certificates: Certificate[] = [
+  { title: "Networking Basics", issuer: "Cisco Networking Academy", kind: "Certificate", date: "May 2026", desc: "How networks are built, IP addressing, and how devices communicate.", file: "/certificates/cisco-networking-basics.pdf", image: "/certificates/previews/cisco-networking-basics.webp" },
+  { title: "Introduction to Data Science", issuer: "Cisco Networking Academy", kind: "Certificate", date: "Dec 2026", desc: "What data science is, how data is collected and analyzed, and where it gets used.", file: "/certificates/cisco-introduction-to-data-science.pdf", image: "/certificates/previews/cisco-introduction-to-data-science.webp" },
+  { title: "AI Fluency: Framework and Foundations", issuer: "Claude Academy", kind: "Course badge", date: "Dec 2026", desc: "Working with AI effectively, efficiently, and responsibly.", file: "/certificates/claude-academy-badge-ai-fluency-framework-foundations.pdf", image: "/certificates/previews/claude-academy-badge-ai-fluency-framework-foundations.webp" },
+  { title: "AI Capabilities and Limitations", issuer: "Claude Academy", kind: "Course badge", date: "Dec 2026", desc: "What AI models can and can't do well, and how to account for that in real work.", file: "/certificates/claude-academy-badge-ai-capabilities-and-limitations.pdf", image: "/certificates/previews/claude-academy-badge-ai-capabilities-and-limitations.webp" },
+  { title: "AI Fluency for Educators", issuer: "Claude Academy", kind: "Course badge", date: "Dec 2026", desc: "Applying AI fluency to teaching and learning.", file: "/certificates/claude-academy-badge-ai-fluency-for-educators.pdf", image: "/certificates/previews/claude-academy-badge-ai-fluency-for-educators.webp" },
 ];
 
 export const services: Service[] = [

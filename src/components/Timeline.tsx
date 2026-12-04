@@ -1,4 +1,5 @@
 import { timeline } from "@/lib/data";
+import CertificatesSlider from "./CertificatesSlider";
 import SectionHead from "./SectionHead";
 
 export default function Timeline() {
@@ -17,6 +18,7 @@ export default function Timeline() {
           </li>
         ))}
       </ol>
+      <CertificatesSlider />
     </section>
   );
 }
