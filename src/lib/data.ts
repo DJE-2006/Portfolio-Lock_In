@@ -62,8 +62,8 @@ export const stack: string[] = [
 ];
 
 export const skills: Skill[] = [
-  { name: "Front end", uses: "React, Next.js, TypeScript, Tailwind", desc: "Responsive interfaces that load fast and work on a phone." },
-  { name: "Back end", uses: "Node.js, Express, MongoDB, PostgreSQL", desc: "REST APIs and the databases behind them." },
+  { name: "Front end", uses: "JavaScript, React, Next.js, TypeScript, Tailwind", desc: "Responsive interfaces that load fast and work on a phone." },
+  { name: "Back end", uses: "Node.js, Express, Rust, MongoDB, PostgreSQL", desc: "REST APIs and the databases behind them." },
   { name: "Mobile", uses: "React Native (Expo), Java for Android", desc: "So far a retail POS app and an Android savings tracker." },
   { name: "UI / UX", uses: "Figma, prototyping", desc: "Wireframes and clickable prototypes before any code gets written." },
   { name: "AI", uses: "Claude, Codex, Gemini", desc: "Prompting, coding with AI assistants, and small AI features." },
@@ -72,7 +72,7 @@ export const skills: Skill[] = [
 
 /** The everyday tools shown under Skills — edit freely. */
 export const toolGroups: ToolGroup[] = [
-  { title: "Development", tools: ["VS Code", "Git", "GitHub", "MongoDB", "PostgreSQL"] },
+  { title: "Development", tools: ["VS Code", "Git", "GitHub", "JavaScript", "React", "Rust", "MongoDB", "PostgreSQL"] },
   { title: "AI", tools: ["Claude", "Codex", "Gemini"] },
   { title: "Design & video", tools: ["Figma", "Premiere Pro", "After Effects"] },
 ];
