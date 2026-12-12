@@ -245,12 +245,12 @@ footer {
   transition: background 0.2s, color 0.2s, opacity 0.2s;
 }
 
-.certs-btn:hover:not(:disabled) {
+.certs-btn:hover:not([aria-disabled="true"]) {
   background: var(--ink);
   color: var(--paper);
 }
 
-.certs-btn:disabled {
+.certs-btn[aria-disabled="true"] {
   opacity: 0.3;
   cursor: default;
 }
