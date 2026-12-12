@@ -66,14 +66,14 @@ export const skills: Skill[] = [
   { name: "Back end", uses: "Node.js, Express, MongoDB, PostgreSQL", desc: "REST APIs and the databases behind them." },
   { name: "Mobile", uses: "React Native (Expo), Java for Android", desc: "So far a retail POS app and an Android savings tracker." },
   { name: "UI / UX", uses: "Figma, prototyping", desc: "Wireframes and clickable prototypes before any code gets written." },
-  { name: "AI & automation", uses: "ChatGPT, Claude, LangChain, n8n, Make, Zapier", desc: "Prompting, small AI features, and workflows that take over repetitive tasks." },
+  { name: "AI", uses: "Claude, Codex, Gemini", desc: "Prompting, coding with AI assistants, and small AI features." },
   { name: "Video", uses: "Premiere Pro, After Effects", desc: "Editing reels and short promo clips." },
 ];
 
 /** The everyday tools shown under Skills — edit freely. */
 export const toolGroups: ToolGroup[] = [
   { title: "Development", tools: ["VS Code", "Git", "GitHub", "MongoDB", "PostgreSQL"] },
-  { title: "AI & automation", tools: ["ChatGPT", "Claude", "LangChain", "n8n", "Make", "Zapier"] },
+  { title: "AI", tools: ["Claude", "Codex", "Gemini"] },
   { title: "Design & video", tools: ["Figma", "Premiere Pro", "After Effects"] },
 ];
 
@@ -175,7 +175,7 @@ export const services: Service[] = [
   { title: "Automations", desc: "n8n, Make or Zapier workflows that handle repetitive tasks for you." },
   { title: "UI design", desc: "Wireframes and prototypes in Figma, ready to hand to a developer." },
   { title: "Video editing", desc: "Reels, promos and short social clips." },
-  { title: "Adding AI to a workflow", desc: "Working out where tools like ChatGPT or Claude actually save time, then wiring them in." },
+  { title: "Adding AI to a workflow", desc: "Working out where tools like Claude or Gemini actually save time, then wiring them in." },
 ];
 
 /**
