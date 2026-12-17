@@ -98,6 +98,18 @@
     row-gap: var(--space-5);
   }
 
+  .hero-foot {
+    grid-template-columns: minmax(150px, 190px) 1fr;
+  }
+
+  .featured-work {
+    grid-column: 1 / -1;
+  }
+
+  .featured-media {
+    aspect-ratio: 16 / 9;
+  }
+
   .section-desc {
     justify-self: start;
   }

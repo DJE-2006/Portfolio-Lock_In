@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { profile } from "@/lib/data";
+import { profile, projects } from "@/lib/data";
+import FeaturedWork from "./FeaturedWork";
 import ScrollButton from "./ScrollButton";
 
 export default function Hero() {
@@ -45,6 +46,8 @@ export default function Hero() {
             </ScrollButton>
           </div>
         </div>
+
+        <FeaturedWork title={projects[0].name} />
       </div>
     </header>
   );

@@ -65,6 +65,27 @@
   }
 }
 
+/* Block reveal (RevealText.tsx): each split line sits in a mask sized to its text,
+ * with a signal-coloured bar that wipes in, uncovers the line, and wipes out. */
+.block-reveal-mask {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  /* room for descenders inside the clipping mask */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.block-reveal-bar {
+  position: absolute;
+  inset: 0 0 0.08em;
+  z-index: 1;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
 /* Respect users who ask for less motion */
 @media (prefers-reduced-motion: reduce) {
   *,
