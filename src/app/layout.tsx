@@ -12,10 +12,10 @@ import "./styles/responsive.css";
 /**
  * Runs before first paint.
  * Theme: saved choice → OS preference → light (prevents a flash of the wrong theme).
- * Intro: the loading screen (IntroLoader) plays once per session, never for reduced motion
- * or deep links. A failsafe lifts it if the app's scripts never arrive.
+ * Intro: the loading screen (IntroLoader) plays on every load and reload, except for visitors
+ * who ask for reduced motion. A failsafe lifts it if the app's scripts never arrive.
  */
-const themeScript = `(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}}catch(e){t="light"}r.dataset.theme=t;r.style.colorScheme=t;r.classList.add("js");try{if(!location.hash&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("intro-seen")){r.classList.add("intro-playing");setTimeout(function(){r.classList.remove("intro-playing")},9000)}}catch(e){}})();`;
+const themeScript = `(function(){var r=document.documentElement;try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}}catch(e){t="light"}r.dataset.theme=t;r.style.colorScheme=t;r.classList.add("js");try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){r.classList.add("intro-playing");setTimeout(function(){r.classList.remove("intro-playing")},9000)}}catch(e){}})();`;
 
 /** Display: Young Serif — a sturdy, slightly old-fashioned book face for names and headings. */
 const displayFont = Young_Serif({

@@ -10,10 +10,10 @@ const MID = Math.floor(ROWS / 2);
 const MAX_WAIT_MS = 5000;
 
 /**
- * Loading screen, shown once per browser session.
+ * Loading screen, shown on every load and reload.
  *
- * The pre-paint script in layout.tsx adds `html.intro-playing` (skipped for reduced motion,
- * deep links and repeat visits) and sets a failsafe that removes it if this script never runs.
+ * The pre-paint script in layout.tsx adds `html.intro-playing` (skipped only for reduced motion)
+ * and sets a failsafe that removes it if this script never runs.
  * Five rows of the name rise in like proofs pulled off a press, while a counter follows
  * real loading (fonts, then the window load event). Once everything is ready, each row
  * rolls from the first name to the surname, and the paper and signal panels lift away.
@@ -60,11 +60,6 @@ export default function IntroLoader() {
       const finish = () => {
         if (finished) return;
         finished = true;
-        try {
-          sessionStorage.setItem("intro-seen", "1");
-        } catch {
-          /* private mode: the intro simply plays again next time */
-        }
         html.classList.remove("intro-playing");
       };
 
