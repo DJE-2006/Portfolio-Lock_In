@@ -2,6 +2,7 @@ import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import IntroLoader from "@/components/IntroLoader";
 import Nav from "@/components/Nav";
 import Projects from "@/components/Projects";
 import RevealObserver from "@/components/RevealObserver";
@@ -16,6 +17,7 @@ import Trip from "@/components/Trip";
 export default function Home() {
   return (
     <>
+      <IntroLoader />
       <SmoothScroll />
       <ScrollProgress />
       <Nav />

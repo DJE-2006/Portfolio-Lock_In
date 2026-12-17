@@ -86,6 +86,145 @@
   pointer-events: none;
 }
 
+/* ── LOADING SCREEN (IntroLoader.tsx) ──
+ * Hidden unless the pre-paint script set html.intro-playing, so it can never
+ * cover the page for visitors without JS, with reduced motion, or on repeat visits.
+ */
+.intro {
+  display: none;
+}
+
+html.intro-playing {
+  overflow: hidden;
+}
+
+html.intro-playing .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: block;
+  cursor: pointer;
+}
+
+/* The hero's own entrance waits under the loading screen, then plays as it lifts */
+html.intro-playing .hero-name-line,
+html.intro-playing .hero-meta,
+html.intro-playing .hero-foot {
+  animation-play-state: paused;
+}
+
+.intro-panel {
+  position: absolute;
+  inset: 0;
+}
+
+.intro-signal {
+  background: var(--signal);
+}
+
+.intro-paper {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6) var(--gutter);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.intro-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.intro-meta:last-child {
+  border-top: 1px solid var(--rule);
+  border-bottom: 0;
+}
+
+.intro-count {
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+
+.intro-rows {
+  margin: auto 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  justify-items: center;
+  perspective: 800px;
+}
+
+.intro-row {
+  height: 1.08em;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 8.4vw, 6.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  translate: var(--offset) 0;
+  visibility: hidden; /* GSAP reveals each row */
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink-3);
+  transition: color 0.2s var(--ease), -webkit-text-stroke-color 0.2s var(--ease);
+}
+
+.intro-row.is-solid {
+  color: var(--ink);
+  -webkit-text-stroke-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .intro-row:hover {
+    color: var(--signal);
+    -webkit-text-stroke-color: var(--signal);
+  }
+}
+
+.intro-roll,
+.intro-roll > span {
+  display: block;
+}
+
+.intro-roll > span {
+  height: 1.08em;
+}
+
+.intro-stop {
+  color: var(--signal);
+  -webkit-text-stroke-color: transparent;
+}
+
+.intro-skip-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .intro-skip-fine {
+    display: none;
+  }
+
+  .intro-skip-touch {
+    display: inline;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro-meta {
+    font-size: 0.65rem;
+  }
+
+  .intro-row {
+    font-size: 12.5vw;
+  }
+}
+
 /* Respect users who ask for less motion */
 @media (prefers-reduced-motion: reduce) {
   *,
