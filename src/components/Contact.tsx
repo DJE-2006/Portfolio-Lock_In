@@ -2,6 +2,7 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { contactLinks, profile, testimonials } from "@/lib/data";
+import RevealText from "./RevealText";
 
 interface FormState {
   name: string;
@@ -34,9 +35,9 @@ export default function Contact() {
         <span className="section-index">{testimonials.length > 0 ? "08" : "07"}</span>
         Contact
       </div>
-      <h2 className="contact-title reveal">
+      <RevealText as="h2" className="contact-title">
         Have an internship opening or a small project? <em>Write to me</em>
-      </h2>
+      </RevealText>
 
       <div className="contact-grid">
         <dl className="contact-links reveal">
