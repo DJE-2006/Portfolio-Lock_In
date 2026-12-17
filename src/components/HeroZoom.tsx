@@ -5,7 +5,16 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /** How far the page scrolls (in viewport heights) while the hero stays pinned. */
-const PIN_LENGTH = "+=140%";
+const PIN_LENGTH = "+=260%";
+/** Share of the pin spent before the zoom starts (the details fade first) and holding the full red screen at the end. */
+const HOLD_START = 0.1;
+const HOLD_END = 0.08;
+/**
+ * The zoom trails the scroll instead of snapping to it: it eases toward where the
+ * scroll is, covering most of the gap in about a quarter second, roughly a person's
+ * reaction time, then settling gently.
+ */
+const FOLLOW_SECONDS = 0.9;
 /** Past this zoom, the signal circle takes over from the full stop glyph. */
 const PORTAL_FROM_SCALE = 3;
 /** The name stops growing here (huge glyphs are costly to paint); the circle carries on. */
@@ -35,7 +44,8 @@ interface Geometry {
  * lifts away into About, like the loading screen's signal panel.
  *
  * The zoom is exponential in scroll progress, so it feels like a steady push forward,
- * and it is fully scrubbed: scrolling back up plays it in reverse.
+ * and it trails the scroll by about a human reaction time rather than snapping to it.
+ * It is fully scrubbed: scrolling back up plays it in reverse.
  * Skipped on phones (the hero there is taller than the screen) and for reduced motion.
  */
 export default function HeroZoom({ children }: { children: ReactNode }) {
@@ -53,7 +63,8 @@ export default function HeroZoom({ children }: { children: ReactNode }) {
 
     mm.add("(min-width: 641px) and (prefers-reduced-motion: no-preference)", () => {
       let geo: Geometry | null = null;
-      let progress = 0;
+      // `shown.p` is what's drawn; it eases toward the real scroll progress.
+      const shown = { p: 0 };
       const canvas = document.createElement("canvas").getContext("2d");
 
       /** Locate the full stop glyph (not just its span box) with the name at rest. */
@@ -98,19 +109,26 @@ export default function HeroZoom({ children }: { children: ReactNode }) {
 
       const render = () => {
         if (!geo) return;
-        const p = progress;
+        const p = shown.p;
         // exponential: equal scroll distances give equal zoom ratios
-        const scale = Math.pow(geo.maxScale, p);
-        const fade = clamp01(p / 0.28);
+        const zoom = clamp01((p - HOLD_START) / (1 - HOLD_START - HOLD_END));
+        const scale = Math.pow(geo.maxScale, zoom);
+        const fade = clamp01(p / 0.22);
         const portal = scale >= PORTAL_FROM_SCALE ? geo.dotR * scale * PORTAL_BLEED : 0;
 
-        name.style.transform = p > 0 ? `scale(${Math.min(scale, MAX_TEXT_SCALE)})` : "none";
+        name.style.transform = zoom > 0 ? `scale(${Math.min(scale, MAX_TEXT_SCALE)})` : "none";
         stage.style.setProperty("--fade", fade.toFixed(4));
         stage.style.setProperty("--portal-r", `${portal.toFixed(1)}px`);
         stage.classList.toggle("is-zooming", p > 0);
         stage.classList.toggle("is-faded", fade >= 1);
-        stage.classList.toggle("is-covered", p >= 1);
+        stage.classList.toggle("is-covered", zoom >= 1);
       };
+
+      const follow = gsap.quickTo(shown, "p", {
+        duration: FOLLOW_SECONDS,
+        ease: "power3.out",
+        onUpdate: render,
+      });
 
       const st = ScrollTrigger.create({
         trigger: stage,
@@ -121,13 +139,10 @@ export default function HeroZoom({ children }: { children: ReactNode }) {
         refreshPriority: 1,
         onRefresh: (self) => {
           measure();
-          progress = self.progress;
+          follow(self.progress, self.progress); // jump, no easing, after a resize
           render();
         },
-        onUpdate: (self) => {
-          progress = self.progress;
-          render();
-        },
+        onUpdate: (self) => follow(self.progress),
       });
 
       // The name's entrance (and the loading screen) move it after we first measured.
@@ -151,6 +166,7 @@ export default function HeroZoom({ children }: { children: ReactNode }) {
         introObserver.disconnect();
         lines.forEach((line) => line.removeEventListener("animationend", remeasure));
         st.kill();
+        gsap.killTweensOf(shown);
         stage.classList.remove("has-zoom", "is-zooming", "is-faded", "is-covered");
         ["--fade", "--portal-r", "--portal-x", "--portal-y"].forEach((v) => stage.style.removeProperty(v));
         name.style.transform = "";
