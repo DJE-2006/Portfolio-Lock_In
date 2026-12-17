@@ -243,3 +243,64 @@ html.intro-playing .hero-foot {
     transform: none;
   }
 }
+
+/* ── HERO ZOOM (HeroZoom.tsx) ──
+ * While pinned, the hero's details fade and the name zooms into its full stop;
+ * the stop becomes a signal circle that fills the screen, then lifts away with the scroll.
+ */
+.hero-stage {
+  position: relative;
+}
+
+.hero-stage.has-zoom {
+  overflow: clip;
+}
+
+.hero-baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+}
+
+.hero-portal {
+  display: none;
+}
+
+.hero-stage.has-zoom .hero-portal {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--signal);
+  clip-path: circle(var(--portal-r, 0px) at var(--portal-x, 50%) var(--portal-y, 50%));
+  pointer-events: none;
+}
+
+.hero-stage.is-zooming .hero-meta > * {
+  opacity: calc(1 - var(--fade, 0));
+  translate: 0 calc(var(--fade, 0) * -16px);
+}
+
+.hero-stage.is-zooming .hero-foot > * {
+  opacity: calc(1 - var(--fade, 0));
+  translate: 0 calc(var(--fade, 0) * 32px);
+}
+
+.hero-stage.is-zooming .hero-meta {
+  border-bottom-color: color-mix(in srgb, var(--rule-strong) calc(100% - var(--fade, 0) * 100%), transparent);
+}
+
+.hero-stage.is-zooming .hero-foot {
+  border-top-color: color-mix(in srgb, var(--rule) calc(100% - var(--fade, 0) * 100%), transparent);
+}
+
+/* Faded-out details can't be clicked or tabbed to */
+.hero-stage.is-faded .hero-meta,
+.hero-stage.is-faded .hero-foot {
+  visibility: hidden;
+}
+
+.hero-stage.is-covered .hero-name {
+  visibility: hidden;
+}
